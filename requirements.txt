@@ -1,0 +1,8 @@
+datasets
+numpy
+scipy
+soundfile
+pyarrow
+scikit-learn
+matplotlib
+torch
