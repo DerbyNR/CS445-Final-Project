@@ -1,0 +1,40 @@
+{
+  "evaluation_status": "Development evaluation; final and external tests remain protected",
+  "runs": [
+    "results/full-baseline/seed-445",
+    "results/full-augmented/seed-445"
+  ],
+  "prediction_and_manifest_audit": "passed",
+  "bootstrap_samples": 2000,
+  "uncertainty_limit": "Source-sampling uncertainty for these fitted models, not training-seed uncertainty",
+  "paired_comparison": {
+    "clean": {
+      "augmented_minus_baseline": 0.0017751479289942473,
+      "paired_group_bootstrap_95_ci": [
+        -0.003853550295858079,
+        0.007692307692307776
+      ]
+    },
+    "lowpass_4000": {
+      "augmented_minus_baseline": 1.1102230246251565e-16,
+      "paired_group_bootstrap_95_ci": [
+        -0.00917159763313613,
+        0.009467455621301801
+      ]
+    },
+    "highpass_300": {
+      "augmented_minus_baseline": 0.0008875739644970126,
+      "paired_group_bootstrap_95_ci": [
+        -0.005621301775147858,
+        0.007107988165680422
+      ]
+    },
+    "train_selected_notch": {
+      "augmented_minus_baseline": 0.007988165680473447,
+      "paired_group_bootstrap_95_ci": [
+        0.0014792899408283544,
+        0.015680473372781112
+      ]
+    }
+  }
+}

@@ -252,12 +252,12 @@ The first full-data baseline (seed 445) stopped after 34 epochs and selected
 epoch 24 using clean validation. On 338 separate development source groups
 (338 real plus 1,690 fake recordings), its results were:
 
-| Development condition | Balanced accuracy |
-| --- | ---: |
-| Original audio | 98.55% |
-| Low-pass 4 kHz | 97.90% |
-| High-pass 300 Hz | 98.88% |
-| Suppress training-selected 500–1,000 Hz band | 97.90% |
+| Development condition | Baseline balanced accuracy | Augmented balanced accuracy |
+| --- | ---: | ---: |
+| Original audio | 98.55% | 98.73% |
+| Low-pass 4 kHz | 97.90% | 97.90% |
+| High-pass 300 Hz | 98.88% | 98.96% |
+| Suppress training-selected 500–1,000 Hz band | 97.90% | 98.70% |
 
 Clean ordinary accuracy was 99.16%: 330/338 real and 1,681/1,690 fake clips were
 classified correctly. Clean fake-class precision/recall/F1 were
@@ -267,8 +267,18 @@ These are single-seed development results. Final and external evaluations have
 not been run. The stronger clean model is already robust on these filters, so
 the pilot's large augmentation gain must not be assumed to persist.
 
-The matched full-data augmented model is trained from scratch with the same
-configuration and seed; results should be reported only after its run finishes.
+The matched full-data augmented model was trained from scratch with the same
+configuration and seed. It stopped after 36 epochs and selected epoch 26.
+Clean ordinary accuracy was 99.26%, with 15 mistakes among 2,028 recordings.
+The paired clean balanced-accuracy difference was +0.18 percentage points
+(source-bootstrap 95% interval −0.39 to +0.77), so this run does not establish
+a clean-performance improvement. Band-suppression performance improved by
+0.80 percentage points (interval +0.15 to +1.57). These are pointwise intervals
+for one fitted model pair, not evidence across training seeds or independent
+generators. The low-pass result was unchanged in balanced accuracy. Replication
+and generator-held-out evaluation of the larger model remain necessary.
+
+![Full-data matched comparison](results/full-summary/development_results.png)
 
 The full-data PSD/logistic-regression diagnostic reached 97.99% clean
 development balanced accuracy (338 real and 1,690 fake recordings). This is a
