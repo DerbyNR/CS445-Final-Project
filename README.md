@@ -248,6 +248,24 @@ The runner preserves completed preparation/manifests and trains the clean
 baseline only. Its scores must be assessed before claiming that augmentation
 improves a strong baseline. Historical pilot scores remain separate.
 
+The full-data PSD/logistic-regression diagnostic reached 97.99% clean
+development balanced accuracy (338 real and 1,690 fake recordings). This is a
+simple frequency-statistics reference, not a CNN or external-test result.
+
+`summarize_full_results.py` checks saved predictions against their manifests and
+reported metrics, then produces per-generator recalls and source-group bootstrap
+intervals. For a matched clean/augmented comparison, run:
+
+```sh
+python summarize_full_results.py results/full-baseline/seed-445 results/full-augmented/seed-445
+```
+
+`inspect_training_spectra.py` examines only the 3,159 full-data training source
+groups. It records mean Welch spectra and narrow spectral differences repeated
+across two source halves. Candidate peaks are descriptive: musical pitches,
+codecs, and recording-source effects can produce peaks too. This analysis does
+not establish an architectural artifact or change the current augmentation.
+
 The 99.8% result in [Afchar et al.](https://arxiv.org/html/2501.10111v1) uses FMA
 music and nine autoencoded reconstructions per track. That task, corpus, and
 representation differ from our generated MusicCaps experiment. We should seek

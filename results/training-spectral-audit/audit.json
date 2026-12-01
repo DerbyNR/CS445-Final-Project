@@ -1,0 +1,60 @@
+{
+  "status": "Training-only descriptive diagnostic; no validation, development, final or external audio read",
+  "training_source_groups": 3159,
+  "source_halves": [
+    1579,
+    1580
+  ],
+  "source_split_seed": 445,
+  "manifest_sha256": "796a5075d5cd60d6600146990779e8ed50b2df8169df6977a290da7e485f0cbe",
+  "source_sha256": "dcaec9de5d4f3fae850c1aa90d3864af966b57445aba8b03aaa2dee9bc1d3d34",
+  "method": "RMS-normalized ten-second audio; mean log Welch PSD, 8192 samples; fake-minus-matched-real; subtract 51-bin local median (~100 Hz)",
+  "shared_positive_peak_candidates": [
+    {
+      "frequency_hz": 6099.609375,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 1.437539887624574
+    },
+    {
+      "frequency_hz": 1177.734375,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.9605426480303478
+    },
+    {
+      "frequency_hz": 662.109375,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.9319524535504655
+    },
+    {
+      "frequency_hz": 5867.1875,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.8231660771626679
+    },
+    {
+      "frequency_hz": 1044.921875,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.8218526338911829
+    },
+    {
+      "frequency_hz": 1568.359375,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.7297303427466133
+    },
+    {
+      "frequency_hz": 2642.578125,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.7080977375255202
+    },
+    {
+      "frequency_hz": 3521.484375,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.6775142362859157
+    },
+    {
+      "frequency_hz": 4500.0,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.640493829944468
+    },
+    {
+      "frequency_hz": 2300.78125,
+      "minimum_local_excess_db_across_five_generators_and_two_halves": 0.6387860382659625
+    }
+  ],
+  "limitations": [
+    "These are descriptive spectral differences, not verified generation artifacts or significance tests",
+    "Real-source codec and acquisition differences can produce shared differences",
+    "Shared across these five generators does not establish transfer to another generator",
+    "This diagnostic does not change the frozen full-data augmentation comparison"
+  ]
+}
