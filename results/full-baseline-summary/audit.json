@@ -1,0 +1,10 @@
+{
+  "evaluation_status": "Development evaluation; final and external tests remain protected",
+  "runs": [
+    "results/full-baseline/seed-445"
+  ],
+  "prediction_and_manifest_audit": "passed",
+  "bootstrap_samples": 2000,
+  "uncertainty_limit": "Source-sampling uncertainty for these fitted models, not training-seed uncertainty",
+  "paired_comparison": {}
+}

@@ -1,0 +1,44 @@
+Device: cuda; torch=2.11.0+cu128
+GPU: NVIDIA GeForce RTX 5070
+Examples per split: {'train': 18954, 'val': 2028, 'test': 2028}
+Exploratory suppression band selected from TRAINING audio: (500, 1000) Hz
+baseline epoch 01/60: loss=0.3068, val balanced accuracy=0.920
+baseline epoch 02/60: loss=0.1459, val balanced accuracy=0.964
+baseline epoch 03/60: loss=0.1136, val balanced accuracy=0.971
+baseline epoch 04/60: loss=0.0792, val balanced accuracy=0.964
+baseline epoch 05/60: loss=0.0606, val balanced accuracy=0.973
+baseline epoch 06/60: loss=0.0555, val balanced accuracy=0.980
+baseline epoch 07/60: loss=0.0464, val balanced accuracy=0.974
+baseline epoch 08/60: loss=0.0369, val balanced accuracy=0.970
+baseline epoch 09/60: loss=0.0410, val balanced accuracy=0.980
+baseline epoch 10/60: loss=0.0298, val balanced accuracy=0.974
+baseline epoch 11/60: loss=0.0284, val balanced accuracy=0.978
+baseline epoch 12/60: loss=0.0237, val balanced accuracy=0.971
+baseline epoch 13/60: loss=0.0226, val balanced accuracy=0.984
+baseline epoch 14/60: loss=0.0276, val balanced accuracy=0.979
+baseline epoch 15/60: loss=0.0176, val balanced accuracy=0.979
+baseline epoch 16/60: loss=0.0177, val balanced accuracy=0.983
+baseline epoch 17/60: loss=0.0165, val balanced accuracy=0.982
+baseline epoch 18/60: loss=0.0095, val balanced accuracy=0.979
+baseline epoch 19/60: loss=0.0157, val balanced accuracy=0.992
+baseline epoch 20/60: loss=0.0177, val balanced accuracy=0.979
+baseline epoch 21/60: loss=0.0084, val balanced accuracy=0.987
+baseline epoch 22/60: loss=0.0135, val balanced accuracy=0.992
+baseline epoch 23/60: loss=0.0041, val balanced accuracy=0.986
+baseline epoch 24/60: loss=0.0067, val balanced accuracy=0.993
+baseline epoch 25/60: loss=0.0053, val balanced accuracy=0.985
+baseline epoch 26/60: loss=0.0113, val balanced accuracy=0.990
+baseline epoch 27/60: loss=0.0013, val balanced accuracy=0.990
+baseline epoch 28/60: loss=0.0063, val balanced accuracy=0.988
+baseline epoch 29/60: loss=0.0016, val balanced accuracy=0.979
+baseline epoch 30/60: loss=0.0010, val balanced accuracy=0.989
+baseline epoch 31/60: loss=0.0082, val balanced accuracy=0.987
+baseline epoch 32/60: loss=0.0023, val balanced accuracy=0.989
+baseline epoch 33/60: loss=0.0017, val balanced accuracy=0.986
+baseline epoch 34/60: loss=0.0010, val balanced accuracy=0.990
+Early stopping after 10 epochs without a better validation checkpoint
+baseline / clean: {"balanced_accuracy": 0.9855029585798816, "precision": 0.9952634695085849, "recall": 0.9946745562130177, "f1": 0.9949689257176679, "confusion_matrix": [[330, 8], [9, 1681]], "loss": 0.02682351694856057}
+baseline / lowpass_4000: {"balanced_accuracy": 0.9789940828402366, "precision": 0.9940440738534843, "recall": 0.9875739644970414, "f1": 0.9907984565152864, "confusion_matrix": [[328, 10], [21, 1669]], "loss": 0.0411637581680962}
+baseline / highpass_300: {"balanced_accuracy": 0.9887573964497042, "precision": 0.9970273483947681, "recall": 0.9923076923076923, "f1": 0.994661921708185, "confusion_matrix": [[333, 5], [13, 1677]], "loss": 0.03440897959045956}
+baseline / train_selected_notch: {"balanced_accuracy": 0.9789940828402366, "precision": 0.9934718100890207, "recall": 0.9905325443786982, "f1": 0.992, "confusion_matrix": [[327, 11], [16, 1674]], "loss": 0.040385815186316947}
+Saved metrics, predictions, figures and checkpoints to results\full-baseline\seed-445

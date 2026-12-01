@@ -248,6 +248,28 @@ The runner preserves completed preparation/manifests and trains the clean
 baseline only. Its scores must be assessed before claiming that augmentation
 improves a strong baseline. Historical pilot scores remain separate.
 
+The first full-data baseline (seed 445) stopped after 34 epochs and selected
+epoch 24 using clean validation. On 338 separate development source groups
+(338 real plus 1,690 fake recordings), its results were:
+
+| Development condition | Balanced accuracy |
+| --- | ---: |
+| Original audio | 98.55% |
+| Low-pass 4 kHz | 97.90% |
+| High-pass 300 Hz | 98.88% |
+| Suppress training-selected 500–1,000 Hz band | 97.90% |
+
+Clean ordinary accuracy was 99.16%: 330/338 real and 1,681/1,690 fake clips were
+classified correctly. Clean fake-class precision/recall/F1 were
+99.53%/99.47%/99.50%. The source-bootstrap 95% interval for clean balanced
+accuracy was 97.69–99.32%; this does not measure training-seed variability.
+These are single-seed development results. Final and external evaluations have
+not been run. The stronger clean model is already robust on these filters, so
+the pilot's large augmentation gain must not be assumed to persist.
+
+The matched full-data augmented model is trained from scratch with the same
+configuration and seed; results should be reported only after its run finishes.
+
 The full-data PSD/logistic-regression diagnostic reached 97.99% clean
 development balanced accuracy (338 real and 1,690 fake recordings). This is a
 simple frequency-statistics reference, not a CNN or external-test result.

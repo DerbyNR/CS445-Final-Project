@@ -1,0 +1,22 @@
+data\full10\experiments\clean\manifest.csv
+{
+  "heldout_generator": null,
+  "target_generator": null,
+  "seen_generator_reference": false,
+  "evaluation_status": "Development evaluation only. Protected final_test and external_test sources are excluded.",
+  "selection": "All available training variants; class-balanced sampling is required. Validation source IDs are partitioned into checkpoint and development-evaluation halves.",
+  "source_counts": {
+    "train": 3159,
+    "val": 338,
+    "test": 338
+  },
+  "example_counts": {
+    "train": 18954,
+    "val": 2028,
+    "test": 2028
+  },
+  "source_split_seed": 445,
+  "protected_source_count": 737,
+  "source_inventory_sha256": "4927a662db2a645f643cb51040de9ad1379283502541d2d610e32b1336e2ae23",
+  "limitations": "Community real-audio mirror; source-ID grouping does not establish artist/song disjointness."
+}

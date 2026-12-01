@@ -1,0 +1,44 @@
+Checking the complete FakeMusicCaps archive MD5...
+Processing test-00000-of-00004.parquet
+Complete source groups: 229; excluded: 0
+Processing test-00001-of-00004.parquet
+Complete source groups: 458; excluded: 0
+Processing test-00002-of-00004.parquet
+Complete source groups: 687; excluded: 0
+Processing test-00003-of-00004.parquet
+Complete source groups: 915; excluded: 0
+Processing train-00000-of-00014.parquet
+Complete source groups: 1177; excluded: 0
+Processing train-00001-of-00014.parquet
+Complete source groups: 1439; excluded: 0
+Processing train-00002-of-00014.parquet
+Complete source groups: 1701; excluded: 0
+Processing train-00003-of-00014.parquet
+Complete source groups: 1963; excluded: 0
+Processing train-00004-of-00014.parquet
+Complete source groups: 2225; excluded: 0
+Processing train-00005-of-00014.parquet
+Complete source groups: 2486; excluded: 0
+Processing train-00006-of-00014.parquet
+Complete source groups: 2747; excluded: 0
+Processing train-00007-of-00014.parquet
+Complete source groups: 3008; excluded: 0
+Processing train-00008-of-00014.parquet
+Complete source groups: 3269; excluded: 0
+Processing train-00009-of-00014.parquet
+Complete source groups: 3530; excluded: 0
+Processing train-00010-of-00014.parquet
+Complete source groups: 3791; excluded: 0
+Processing train-00011-of-00014.parquet
+Complete source groups: 4052; excluded: 0
+Processing train-00012-of-00014.parquet
+Complete source groups: 4313; excluded: 0
+Processing train-00013-of-00014.parquet
+Complete source groups: 4574; excluded: 0
+Traceback (most recent call last):
+  File "C:\Users\sawil\Documents\Codex\2026-11-19\i-need-you-to-make-a\work\CS445-Final-Project\prepare_full_data.py", line 188, in <module>
+    main()
+    ~~~~^^
+  File "C:\Users\sawil\Documents\Codex\2026-11-19\i-need-you-to-make-a\work\CS445-Final-Project\prepare_full_data.py", line 163, in main
+    raise ValueError("Identical raw audio appears under different source IDs; resolve before splitting")
+ValueError: Identical raw audio appears under different source IDs; resolve before splitting
