@@ -1,0 +1,118 @@
+{
+  "status": "All download checksums and official ID/timestamp metadata verified; waveform quality audit is pending full preparation",
+  "source_revision": "a5d8b1c5638a52b41c1ae3fd09f80c51c1a88816",
+  "files": [
+    {
+      "name": "test-00000-of-00004.parquet",
+      "bytes": 422188366,
+      "sha256": "361c6ba7aa85905d59b190e50895814c2066875332b3876925c84f50098e7f15",
+      "records": 229
+    },
+    {
+      "name": "test-00001-of-00004.parquet",
+      "bytes": 423523290,
+      "sha256": "6913dbe711ebdbc48c1ab9b5811eb27383148262e6c7d2d4757a5c8cd5ba44eb",
+      "records": 229
+    },
+    {
+      "name": "test-00002-of-00004.parquet",
+      "bytes": 413199299,
+      "sha256": "45ebff799d45dce78a586e9172e134543d2a9a34147d42e6c804a1476033daf4",
+      "records": 229
+    },
+    {
+      "name": "test-00003-of-00004.parquet",
+      "bytes": 405734180,
+      "sha256": "e63714ab806f7bd50b4222ab1126849ca0f8de63f15b3d2ba3ab132fe9c0d2c0",
+      "records": 228
+    },
+    {
+      "name": "train-00000-of-00014.parquet",
+      "bytes": 486666179,
+      "sha256": "53617fb27bea0453b395883c7f0e8d61baef84479099137d65fdba6687985ebb",
+      "records": 262
+    },
+    {
+      "name": "train-00001-of-00014.parquet",
+      "bytes": 485709447,
+      "sha256": "61d55c98cecb926083ebe77d506620a6402f28666408c4aceee7746bcfbb3cfd",
+      "records": 262
+    },
+    {
+      "name": "train-00002-of-00014.parquet",
+      "bytes": 486698755,
+      "sha256": "a4119daa2fa92c821686bacbe0a2f234bd605643ebe742cf0165e4cc0e385e69",
+      "records": 262
+    },
+    {
+      "name": "train-00003-of-00014.parquet",
+      "bytes": 486476262,
+      "sha256": "68aa58401ff864e6977e0afce264f6f9db53c38c7bd28a8246ec27b877aad9a6",
+      "records": 262
+    },
+    {
+      "name": "train-00004-of-00014.parquet",
+      "bytes": 485324491,
+      "sha256": "5416f9c312b9cdedb2fa0cf5e9ac5ad1405b4269c62bc93bc819ca27e26dc431",
+      "records": 262
+    },
+    {
+      "name": "train-00005-of-00014.parquet",
+      "bytes": 482741088,
+      "sha256": "81d0ed6b1210232685e5ff41abcf9665386fa4f56443a4c5e62039d216bfc8cf",
+      "records": 261
+    },
+    {
+      "name": "train-00006-of-00014.parquet",
+      "bytes": 480723892,
+      "sha256": "ede29588aea6676ca03576124d2d14946589567f27af09605a194af4ec9586ce",
+      "records": 261
+    },
+    {
+      "name": "train-00007-of-00014.parquet",
+      "bytes": 480417087,
+      "sha256": "172126bfbef650fd199ac448dbe6cee56712d5506d3ddf6e3a8b54a8168e070d",
+      "records": 261
+    },
+    {
+      "name": "train-00008-of-00014.parquet",
+      "bytes": 472681964,
+      "sha256": "8f7e7d7d460d1fd63c8733b0cee41d16ba1fb1b1abf7a5a6a31ed4cca2f66857",
+      "records": 261
+    },
+    {
+      "name": "train-00009-of-00014.parquet",
+      "bytes": 466650418,
+      "sha256": "a0f66563b3b4022425bd25883956b9b3d2277a26dd667d87113ddd14ce400d7c",
+      "records": 261
+    },
+    {
+      "name": "train-00010-of-00014.parquet",
+      "bytes": 466047920,
+      "sha256": "84d318ec2804053eb789a4d53b594d6d0738dfefc42f16141fb04f2b1a46d54b",
+      "records": 261
+    },
+    {
+      "name": "train-00011-of-00014.parquet",
+      "bytes": 465179848,
+      "sha256": "4dd416b40b181d6c174f17e720eb972f6762272e888a4e8adcc8e96ae77f6897",
+      "records": 261
+    },
+    {
+      "name": "train-00012-of-00014.parquet",
+      "bytes": 468436962,
+      "sha256": "9ee8c880340e3cb2765e8bd4fdf2341e3e2f6a521a5832a24f76519c88ee685a",
+      "records": 261
+    },
+    {
+      "name": "train-00013-of-00014.parquet",
+      "bytes": 458195955,
+      "sha256": "41e034e956091200d9e7fa7a7f3af173664cfaa9a3bf4cf84bc5e60d66401a4d",
+      "records": 261
+    }
+  ],
+  "total_bytes": 8336595403,
+  "unique_recording_ids": 4574,
+  "duplicate_ids": [],
+  "metadata_mismatches": []
+}

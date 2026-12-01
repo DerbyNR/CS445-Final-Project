@@ -1,0 +1,14 @@
+{
+  "date": "2026-11-30",
+  "status": "Development analysis plan recorded after pilot studies and observing clean-baseline validation, before full-data development predictions or augmented training results. Not preregistration.",
+  "question": "Does mixed spectral augmentation improve robustness while preserving the larger CNN's clean detection performance?",
+  "models": ["clean training", "50% original plus mixed low-pass, high-pass, and training-selected band suppression"],
+  "matching": "Same full-data source manifest, architecture, initialization, training seed 445, optimizer, sampling, epoch budget and checkpoint-selection rule. Train separate models from scratch.",
+  "primary_metric": "Balanced accuracy: mean real-class and fake-class recall. Development recordings contain five fake variants per real, so raw accuracy and F1 alone can obscure real-class errors.",
+  "clean_performance_target": "Aim for no more than a one-percentage-point reduction in clean balanced accuracy. Report the measured difference and its interval regardless of this target; this is not a powered noninferiority test.",
+  "conditions": ["original", "low-pass 4000 Hz", "high-pass 300 Hz", "500 Hz band selected using training audio only"],
+  "uncertainty": "2000 paired source-ID bootstrap samples; keep all real and generated versions together. A single seed does not measure training variability.",
+  "interpretation": "These filter families occur in augmented training. Improvement establishes robustness on these conditions, not generator-independent detection or a proven architectural artifact.",
+  "protection": "676 fresh final-test source IDs and 61 Suno-linked external source IDs remain excluded from training, validation, and development evaluation.",
+  "next_steps": "Assess the first matched full-data comparison, replicate promising findings with additional training seeds, then evaluate generator transfer using development folds before freezing a final evaluation. Preserve disappointing results."
+}

@@ -1,0 +1,24 @@
+[
+  {
+    "source_ids": [
+      "0EvpBtracsk",
+      "26jTWRMRoxY"
+    ],
+    "canonical_source": "0EvpBtracsk",
+    "excluded_sources": [
+      "26jTWRMRoxY"
+    ],
+    "reason": "Exact duplicate raw or processed audio under multiple source IDs"
+  },
+  {
+    "source_ids": [
+      "Ob9iaGon5ak",
+      "hTAWbHXCJ2A"
+    ],
+    "canonical_source": "Ob9iaGon5ak",
+    "excluded_sources": [
+      "hTAWbHXCJ2A"
+    ],
+    "reason": "Exact duplicate raw or processed audio under multiple source IDs"
+  }
+]

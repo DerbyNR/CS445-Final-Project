@@ -1,0 +1,30 @@
+{
+  "seed": 445,
+  "groups": 500,
+  "sample_rate": 16000,
+  "seconds": 8,
+  "real_mirror_revision": "a5d8b1c5638a52b41c1ae3fd09f80c51c1a88816",
+  "selection": "Random paired subset from the first two mirror training shards; not the full dataset",
+  "split_counts": {
+    "val": 100,
+    "train": 700,
+    "test": 200
+  },
+  "generator_counts": {
+    "real": 500,
+    "audioldm2": 100,
+    "MusicGen_medium": 100,
+    "mustango": 100,
+    "musicldm": 100,
+    "stable_audio_open": 100
+  },
+  "shard_sha256": {
+    "train-00000-of-00014.parquet": "53617fb27bea0453b395883c7f0e8d61baef84479099137d65fdba6687985ebb",
+    "train-00001-of-00014.parquet": "61d55c98cecb926083ebe77d506620a6402f28666408c4aceee7746bcfbb3cfd"
+  },
+  "heldout_generator": "mustango",
+  "split_seed": 445,
+  "evaluation_status": "Development evaluation on previously used pilot cohort; not a blind final test",
+  "protocol": "Exclude the test generator and all of its source IDs from training and validation",
+  "limitation": "Different generator folds contain different source IDs because the pilot stored one fake per ID"
+}

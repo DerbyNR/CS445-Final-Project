@@ -7,6 +7,11 @@ trained on mixed original and spectrally augmented audio, measuring balanced
 accuracy, robustness, precision, recall, and F1. The repository includes metadata
 inspection and a small, paired audio training experiment.
 
+The main research question is whether spectral augmentation improves robustness
+to frequency manipulation while preserving strong clean-audio performance.
+Transfer to unseen generators is a separate evaluation: good filtering results
+do not establish generator generalization.
+
 ## Dataset
 
 We use [FakeMusicCaps on Hugging Face](https://huggingface.co/datasets/DeepFense/FakeMusicCaps).
@@ -171,3 +176,100 @@ in `results/pilot*`; the three-seed summary and all four classification metrics
 are in `results/summary/three_seed_metrics.csv`. The exact environment is saved
 with each run. Trained checkpoint files and audio remain local and are ignored
 by Git.
+
+## Generator-held-out development study
+
+`generator_holdout.py` excludes one generator and all of its pilot source IDs
+from training and validation, then tests on 100 real/fake source pairs from that
+generator. Each fold has 350 training and 50 validation source pairs. These
+experiments reuse the pilot cohort and are development evidence, not a blind
+final test. Different generator folds have different source IDs.
+
+```sh
+python generator_holdout.py --seed 445
+python generator_holdout.py --seed 446
+python generator_holdout.py --seed 447
+python summarize_transfer.py
+```
+
+Clean balanced accuracy, averaged across training seeds 445–447:
+
+| Excluded generator | Baseline | Broad filters only | Broad filters + band suppression |
+| --- | ---: | ---: | ---: |
+| AudioLDM2 | 67.5% | 63.7% | 63.2% |
+| MusicGen | 61.7% | 61.8% | 63.8% |
+| MusicLDM | 59.8% | 61.0% | 63.3% |
+| Mustango | 88.2% | 89.7% | 88.2% |
+| Stable Audio Open | 58.5% | 56.0% | 57.0% |
+| Macro average | 67.1% | 66.4% | 67.1% |
+
+![Three-seed generator transfer](results/transfer-summary/three_seed_generator_transfer.png)
+
+The current augmentations do not consistently improve clean detection of an
+excluded generator. Their benefit on familiar filtering conditions must be
+reported separately. Single-seed random-EQ and temporal-centering ablations are
+also development diagnostics, not established improvements. The PSD diagnostic
+in `psd_baseline.py` provides a simple spectral classifier for checking whether
+long-term frequency statistics alone explain useful performance.
+
+## Expanded corpus and stronger clean baseline
+
+The complete FakeMusicCaps archive and all 18 available real-audio mirror shards
+have been downloaded and checksum-verified locally. Full ten-second preparation
+retains 4,572 matched source groups and 27,432 recordings after removing two
+source groups with exact duplicate audio. Each retained source has one real and
+five generated recordings. These are the available matched recordings, not all
+5,521 original MusicCaps IDs.
+
+`prepare_full_data.py` checks raw and processed audio for exact duplicates before
+splitting. External benchmark IDs take priority during deduplication; previous
+pilot exposure is inherited across duplicate groups. It reserves 676 final-test
+source IDs that were never in the pilot, plus 61 Suno-linked external source IDs.
+Every version of a source stays in the same role.
+
+The remaining full-data validation sources are split into checkpoint selection
+and development evaluation halves. Neither protected role enters training or
+development evaluation. The full clean experiment contains 18,954 training
+recordings and 2,028 recordings in each development split. Training uses all
+five fake variants with class-balanced sampling: approximately half the sampled
+examples are real and half fake. Batchwise loading keeps the corpus out of RAM.
+
+The larger baseline uses 64/128/256/512 channels (about 11.2 million parameters),
+ten-second inputs, a 512-point STFT with hop 128, Adam at 1e-4, batch size 16,
+and up to 60 epochs with validation-based early stopping. This is a stronger
+local reference, not an exact reproduction of a published benchmark.
+
+```sh
+python prepare_real_audio.py --seconds 10 --output data/full10
+python run_full_baseline.py --fake-zip "C:/Users/sawil/Downloads/FakeMusicCaps.zip"
+```
+
+The runner preserves completed preparation/manifests and trains the clean
+baseline only. Its scores must be assessed before claiming that augmentation
+improves a strong baseline. Historical pilot scores remain separate.
+
+The 99.8% result in [Afchar et al.](https://arxiv.org/html/2501.10111v1) uses FMA
+music and nine autoencoded reconstructions per track. That task, corpus, and
+representation differ from our generated MusicCaps experiment. We should seek
+a competitive clean baseline and explain protocol differences rather than
+claim a direct numerical reproduction.
+
+## Protected external benchmark
+
+[SunoCaps](https://www.kaggle.com/datasets/miguelcivit/sunocaps) contains four
+Suno V3 versions for each of 64 MusicCaps descriptions. The downloaded snapshot
+is verified by SHA-256. Forty-eight source IDs appeared in the earlier pilot;
+61 have available matched real audio, including 13 IDs never used in the pilot.
+All external source IDs and their FakeMusicCaps counterparts are excluded from
+future full-data model training and validation.
+
+```sh
+python prepare_sunocaps.py
+```
+
+This command prepares center-cropped ten-second audio and a protected manifest;
+it does not run predictions. Related versions must be grouped by source when
+estimating uncertainty. This older Suno V3 collection does not establish
+performance on current commercial generators, and source/codec differences
+remain possible confounds. See the
+[dataset paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11332804/) for provenance.

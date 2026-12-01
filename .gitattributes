@@ -1,0 +1,2 @@
+# Preserve exact experiment bytes: recorded SHA-256 hashes include line endings.
+results/** -text whitespace=cr-at-eol

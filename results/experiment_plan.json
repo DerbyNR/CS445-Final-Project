@@ -1,0 +1,23 @@
+{
+  "date": "2026-11-30",
+  "status": "Development experiments; not a preregistered or blind final evaluation",
+  "motivation": "The three-seed pilot showed familiar-filter robustness, but the first generator-held-out seed showed inconsistent generator transfer.",
+  "questions": [
+    "Do broad or mixed spectral augmentations improve clean detection of an excluded generator?",
+    "Does the direction of the effect repeat across three training seeds?",
+    "Does moderate smooth random equalization provide a useful candidate for broader data experiments?"
+  ],
+  "cohort": "Previously used 500-source pilot, one real and one generated clip per source",
+  "generator_folds": ["audioldm2", "MusicGen_medium", "musicldm", "mustango", "stable_audio_open"],
+  "fold_sources": {"train": 350, "validation": 50, "test": 100},
+  "source_split_seed": 445,
+  "replication_training_seeds": [445, 446, 447],
+  "replicated_methods": ["baseline", "broad", "mixed"],
+  "candidate_training_seed": 445,
+  "candidate_method": "equalizer: 50% clean, 50% smooth random EQ with 8 frequency anchors and gains in [-6,+6] dB",
+  "training_budget": "20 epochs; unchanged architecture, optimizer, learning rate and clean-validation checkpoint selection",
+  "primary_measure": "Clean test balanced accuracy by excluded generator",
+  "secondary_measures": ["Precision", "Recall", "F1", "Confusion matrices", "Filtered-condition balanced accuracy"],
+  "interpretation": "Report every generator and seed. Do not pick a winning seed or present reused development data as a fresh final test.",
+  "next_dataset_policy": "Prepare the full available matched corpus and reserve final-test source IDs that never appeared in the pilot. Keep every generated version of a source in the same role."
+}

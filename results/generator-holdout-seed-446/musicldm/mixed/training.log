@@ -1,0 +1,53 @@
+Device: cuda; torch=2.11.0+cu128
+GPU: NVIDIA GeForce RTX 5070
+Examples per split: {'train': 700, 'val': 100, 'test': 200}
+Exploratory suppression band selected from TRAINING audio: (500, 1000) Hz
+baseline epoch 01/20: loss=0.6849, val balanced accuracy=0.690
+baseline epoch 02/20: loss=0.5294, val balanced accuracy=0.740
+baseline epoch 03/20: loss=0.3973, val balanced accuracy=0.710
+baseline epoch 04/20: loss=0.3296, val balanced accuracy=0.750
+baseline epoch 05/20: loss=0.2675, val balanced accuracy=0.740
+baseline epoch 06/20: loss=0.2685, val balanced accuracy=0.790
+baseline epoch 07/20: loss=0.1983, val balanced accuracy=0.850
+baseline epoch 08/20: loss=0.1380, val balanced accuracy=0.860
+baseline epoch 09/20: loss=0.0722, val balanced accuracy=0.870
+baseline epoch 10/20: loss=0.0447, val balanced accuracy=0.880
+baseline epoch 11/20: loss=0.0333, val balanced accuracy=0.840
+baseline epoch 12/20: loss=0.0223, val balanced accuracy=0.840
+baseline epoch 13/20: loss=0.0121, val balanced accuracy=0.840
+baseline epoch 14/20: loss=0.0109, val balanced accuracy=0.860
+baseline epoch 15/20: loss=0.0059, val balanced accuracy=0.870
+baseline epoch 16/20: loss=0.0052, val balanced accuracy=0.890
+baseline epoch 17/20: loss=0.0045, val balanced accuracy=0.870
+baseline epoch 18/20: loss=0.0047, val balanced accuracy=0.870
+baseline epoch 19/20: loss=0.0030, val balanced accuracy=0.870
+baseline epoch 20/20: loss=0.0046, val balanced accuracy=0.870
+augmented epoch 01/20: loss=0.7020, val balanced accuracy=0.550
+augmented epoch 02/20: loss=0.6248, val balanced accuracy=0.610
+augmented epoch 03/20: loss=0.5290, val balanced accuracy=0.560
+augmented epoch 04/20: loss=0.4329, val balanced accuracy=0.550
+augmented epoch 05/20: loss=0.3657, val balanced accuracy=0.890
+augmented epoch 06/20: loss=0.3018, val balanced accuracy=0.770
+augmented epoch 07/20: loss=0.2852, val balanced accuracy=0.840
+augmented epoch 08/20: loss=0.1653, val balanced accuracy=0.860
+augmented epoch 09/20: loss=0.1466, val balanced accuracy=0.850
+augmented epoch 10/20: loss=0.1470, val balanced accuracy=0.830
+augmented epoch 11/20: loss=0.0924, val balanced accuracy=0.850
+augmented epoch 12/20: loss=0.0677, val balanced accuracy=0.850
+augmented epoch 13/20: loss=0.0453, val balanced accuracy=0.870
+augmented epoch 14/20: loss=0.0351, val balanced accuracy=0.840
+augmented epoch 15/20: loss=0.0244, val balanced accuracy=0.850
+augmented epoch 16/20: loss=0.0172, val balanced accuracy=0.880
+augmented epoch 17/20: loss=0.0140, val balanced accuracy=0.890
+augmented epoch 18/20: loss=0.0141, val balanced accuracy=0.890
+augmented epoch 19/20: loss=0.0076, val balanced accuracy=0.890
+augmented epoch 20/20: loss=0.0126, val balanced accuracy=0.890
+baseline / clean: {"balanced_accuracy": 0.635, "precision": 0.7755102040816326, "recall": 0.38, "f1": 0.5100671140939598, "confusion_matrix": [[89, 11], [62, 38]], "loss": 1.2678303289413453}
+baseline / lowpass_4000: {"balanced_accuracy": 0.59, "precision": 0.68, "recall": 0.34, "f1": 0.4533333333333333, "confusion_matrix": [[84, 16], [66, 34]], "loss": 1.3177540016174316}
+baseline / highpass_300: {"balanced_accuracy": 0.635, "precision": 0.7454545454545455, "recall": 0.41, "f1": 0.5290322580645161, "confusion_matrix": [[86, 14], [59, 41]], "loss": 1.1578847408294677}
+baseline / train_selected_notch: {"balanced_accuracy": 0.64, "precision": 0.7916666666666666, "recall": 0.38, "f1": 0.5135135135135135, "confusion_matrix": [[90, 10], [62, 38]], "loss": 1.2342558956146241}
+augmented / clean: {"balanced_accuracy": 0.64, "precision": 0.8181818181818182, "recall": 0.36, "f1": 0.5, "confusion_matrix": [[92, 8], [64, 36]], "loss": 1.5094112348556519}
+augmented / lowpass_4000: {"balanced_accuracy": 0.585, "precision": 0.717948717948718, "recall": 0.28, "f1": 0.4028776978417266, "confusion_matrix": [[89, 11], [72, 28]], "loss": 1.4256197118759155}
+augmented / highpass_300: {"balanced_accuracy": 0.64, "precision": 0.8043478260869565, "recall": 0.37, "f1": 0.5068493150684932, "confusion_matrix": [[91, 9], [63, 37]], "loss": 1.3511090660095215}
+augmented / train_selected_notch: {"balanced_accuracy": 0.635, "precision": 0.813953488372093, "recall": 0.35, "f1": 0.48951048951048953, "confusion_matrix": [[92, 8], [65, 35]], "loss": 1.30349689245224}
+Saved metrics, predictions, figures and checkpoints to results\generator-holdout-seed-446\musicldm\mixed

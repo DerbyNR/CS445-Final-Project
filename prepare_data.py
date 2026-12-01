@@ -119,7 +119,7 @@ def fake_bytes(info):
     return audio
 
 
-def save_audio(content, target):
+def save_audio(content, target, seconds=8):
     waveform, sample_rate = sf.read(io.BytesIO(content), dtype="float32", always_2d=True)
     waveform = waveform.mean(axis=1)
     duration = len(waveform) / sample_rate
@@ -127,9 +127,12 @@ def save_audio(content, target):
         raise ValueError(f"Unexpected audio duration or values: {target}, {duration}s")
     divisor = gcd(sample_rate, RATE)
     waveform = resample_poly(waveform, RATE // divisor, sample_rate // divisor)
-    # Same centered 8 seconds for both classes: no class-specific padding cue.
-    start = (len(waveform) - SAMPLES) // 2
-    waveform = waveform[start:start + SAMPLES]
+    # Same centered length for both classes: no class-specific padding cue.
+    samples = RATE * seconds
+    if len(waveform) < samples:
+        raise ValueError(f"Audio is shorter than the requested {seconds} seconds: {target}")
+    start = (len(waveform) - samples) // 2
+    waveform = waveform[start:start + samples]
     if np.sqrt(np.mean(waveform ** 2)) < 1e-6:
         raise ValueError(f"Silent audio: {target}")
     target.parent.mkdir(parents=True, exist_ok=True)

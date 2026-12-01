@@ -1,0 +1,74 @@
+{
+  "source": "https://www.kaggle.com/datasets/miguelcivit/sunocaps",
+  "generator": "Suno V3, 2024 release",
+  "archive_sha256": "89be218c588c7bb5272df5c6b7ccf61841e73c75344077fe0952149a8903c243",
+  "source_groups": 61,
+  "real_examples": 61,
+  "fake_examples": 243,
+  "fresh_source_groups_not_in_pilot": 13,
+  "source_groups_seen_in_earlier_pilot": 48,
+  "excluded_versions": [
+    {
+      "version_id": "-cQ-jUTEgck_1",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "-cQ-jUTEgck_2",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "-cQ-jUTEgck_3",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "-cQ-jUTEgck_4",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0khKvVDyYV4_1",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0khKvVDyYV4_2",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0khKvVDyYV4_3",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0khKvVDyYV4_4",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0soVCtJgDTk_1",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0soVCtJgDTk_2",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0soVCtJgDTk_3",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "0soVCtJgDTk_4",
+      "reason": "No eligible matched real recording"
+    },
+    {
+      "version_id": "2KkNk9Ao7G4_1",
+      "reason": "Too short or non-finite"
+    }
+  ],
+  "sample_rate": 16000,
+  "seconds": 10,
+  "crop": "One center crop per version; no crop was chosen using model scores",
+  "evaluation_status": "PROTECTED: no model predictions or threshold selection performed",
+  "limitations": [
+    "All source IDs are excluded from full-data model training/validation",
+    "Older Suno V3 only; does not establish performance on current commercial models",
+    "Four versions per source are related; uncertainty must group by source ID",
+    "MP3/source-domain differences remain a possible confound"
+  ]
+}
