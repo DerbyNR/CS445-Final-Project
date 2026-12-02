@@ -30,6 +30,8 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--fake-zip", required=True)
     parser.add_argument("--wait", action="store_true")
+    parser.add_argument("--output", default="results/full-baseline/seed-445")
+    parser.add_argument("--external-ids", default="results/data-audit/reserved-external-source-ids.json")
     args = parser.parse_args()
     archive = Path(args.fake_zip)
     while not archive.exists() or not zipfile.is_zipfile(archive):
@@ -37,22 +39,24 @@ def main():
             raise SystemExit("Completed FakeMusicCaps ZIP is not available yet")
         print("Waiting for the browser to finish FakeMusicCaps.zip...", flush=True)
         time.sleep(30)
-    root = Path("results/full-baseline")
+    root = Path(args.output).parent
+    output = Path(args.output)
+    if (output / "metrics.json").exists() and not (output / "baseline.pt").exists():
+        raise SystemExit("Published metrics exist but the local checkpoint is absent. Use --output with a new directory to reproduce training.")
     if not Path("data/full10/inventory.csv").exists():
         run([sys.executable, "-u", "prepare_full_data.py", "--fake-zip", str(archive),
-             "--output", "data/full10", "--seconds", "10", "--external-ids", "data/external/sunocaps/source_ids.json"],
+             "--output", "data/full10", "--seconds", "10", "--external-ids", args.external_ids],
             root / "preparation.log")
     if not Path("data/full10/experiments/clean/manifest.csv").exists():
         run([sys.executable, "build_full_experiment.py", "--data", "data/full10"], root / "manifest.log")
-    output = root / "seed-445"
     if not (output / "metrics.json").exists():
         run([sys.executable, "-u", "train.py", "--manifest", "data/full10/experiments/clean/manifest.csv",
              "--seconds", "10", "--hop", "128", "--width", "64", "--initialization", "kaiming",
              "--optimizer", "adam", "--lr", "0.0001", "--batch-size", "16", "--epochs", "60",
              "--patience", "10", "--models", "baseline", "--lazy-audio", "--class-balance", "sample",
              "--seed", "445", "--output", str(output)], root / "training.log")
-    with (output / "environment.txt").open("w", encoding="utf-8") as target:
-        subprocess.run([sys.executable, "-m", "pip", "freeze"], stdout=target, check=True)
+        with (output / "environment.txt").open("w", encoding="utf-8") as target:
+            subprocess.run([sys.executable, "-m", "pip", "freeze"], stdout=target, check=True)
     report = json.loads((output / "metrics.json").read_text())
     print("Completed full-data clean baseline. Development clean balanced accuracy:",
           report["baseline"]["test"]["clean"]["balanced_accuracy"], flush=True)

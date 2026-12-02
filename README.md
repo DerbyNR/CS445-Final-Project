@@ -1,325 +1,131 @@
 # CS 445 Final Project
 
-This James Madison University CS 445 research project investigates whether
-spectral augmentation improves the robustness of AI-generated music detection.
-We plan to compare a baseline residual CNN inspired by ResNet18 with a classifier
-trained on mixed original and spectrally augmented audio, measuring balanced
-accuracy, robustness, precision, recall, and F1. The repository includes metadata
-inspection and a small, paired audio training experiment.
+James Madison University research on whether spectral augmentation improves
+AI-generated music detection while preserving clean-audio performance. We compare
+a residual CNN trained on original recordings with the same CNN trained on mixed
+original/filtered recordings. Unseen audio transformations and unseen generators
+are separate research questions.
 
-The main research question is whether spectral augmentation improves robustness
-to frequency manipulation while preserving strong clean-audio performance.
-Transfer to unseen generators is a separate evaluation: good filtering results
-do not establish generator generalization.
-
-## Dataset
-
-We use [FakeMusicCaps on Hugging Face](https://huggingface.co/datasets/DeepFense/FakeMusicCaps).
-The `DeepFense/FakeMusicCaps` repository provides a small Parquet metadata table
-containing recording IDs, audio file paths, labels, and dataset names. Loading
-this table does not download the audio corpus. Its current metadata contains only
-the `spoof` label, so real recordings will also be needed for future binary
-classification experiments.
+**Results and interpretation:** [findings.md](findings.md).
+The December 2 stage evaluates unfamiliar transformations and repeats the full
+experiment with three training seeds. Suno and the reserved final test remain
+for the next stage.
 
 ## Installation
 
-For metadata inspection, Python and the Hugging Face `datasets` package are enough.
-The training pipeline also uses PyTorch, NumPy, SciPy, SoundFile, PyArrow,
-scikit-learn, and Matplotlib. The local GPU setup was checked with Python 3.14
-and CUDA-enabled PyTorch on an RTX 5070. TensorFlow is not required.
+Run commands from the repository root. The tested local environment is Python
+3.14, PyTorch 2.11.0+cu128, and an NVIDIA RTX 5070. Exact package versions are
+saved with each completed training run. Use the official
+[PyTorch installer](https://pytorch.org/get-started/locally/) for other systems.
 
 ```sh
 python -m venv .venv
 ```
 
-Activate the environment on Windows PowerShell:
-
-```powershell
-.\.venv\Scripts\Activate.ps1
-```
-
-Or on macOS/Linux:
+Activate with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell, or
+`source .venv/bin/activate` on macOS/Linux. Then install:
 
 ```sh
-source .venv/bin/activate
-```
-
-For metadata inspection alone, install the dependency:
-
-```sh
-python -m pip install datasets
-```
-
-## Run the dataset inspection
-
-From the repository directory, with the environment activated:
-
-```sh
-python model.py
-```
-
-The script loads and caches the metadata, then prints the available splits,
-example counts for each split, columns and feature types, label distributions
-(when a label column exists), and up to three sample records per split. It does
-not open the referenced audio files or train a model.
-
-## Prepare audio and train the pilot
-
-Install GPU-enabled PyTorch first, then the remaining dependencies. This command
-was used for the local Windows/NVIDIA setup; see the
-[PyTorch installation selector](https://pytorch.org/get-started/locally/) for other systems.
-
-```sh
-python -m pip install torch --index-url https://download.pytorch.org/whl/cu128
+python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
-python -m unittest test_training.py
-python prepare_data.py --groups 500 --seed 445
+python -m unittest test_training.py test_robustness.py
 ```
 
-On PowerShell, set this before training for deterministic CUDA matrix operations:
+`imageio-ffmpeg` supplies the FFmpeg binary used for pitch shifting and MP3
+encoding. No separate system FFmpeg installation is needed. Before CUDA training
+on PowerShell, set:
 
 ```powershell
 $env:CUBLAS_WORKSPACE_CONFIG = ":4096:8"
 ```
 
-Run the first experiment and two additional seeds, then summarize every run:
+On macOS/Linux use `export CUBLAS_WORKSPACE_CONFIG=:4096:8`.
+
+## Inspect dataset metadata only
 
 ```sh
-python train.py --epochs 20 --seed 445 --output results/pilot
-python train.py --epochs 20 --seed 446 --output results/pilot-seed-446
-python train.py --epochs 20 --seed 447 --output results/pilot-seed-447
-python summarize_results.py
+python model.py
 ```
 
-Data preparation downloads two real-audio shards (about 973 MB) from the community
-[MusicCaps audio mirror](https://huggingface.co/datasets/jproboszcz/split-musiccaps)
-and checks their IDs and timestamps against
-[Google's MusicCaps metadata](https://huggingface.co/datasets/google/MusicCaps).
-The mirror is a community rehosting, not an official Google audio release.
-Selected fake recordings are fetched by byte ranges from the authors'
-[FakeMusicCaps archive](https://zenodo.org/records/15063698), with ZIP CRC checks;
-the complete 12.9 GB archive is not downloaded. Audio remains local under `data/`.
-Respect the source datasets' terms and cite the original datasets in project work.
-FakeMusicCaps reference: Comanducci, Bestagini, and Tubaro (2025),
-[FakeMusicCaps: A Dataset for Detection and Attribution of Synthetic Music Generated via Text-to-Music Models](https://doi.org/10.3390/jimaging11070242).
+This loads the [FakeMusicCaps metadata](https://huggingface.co/datasets/DeepFense/FakeMusicCaps)
+and prints splits, example counts, features, available label distributions, and
+sample records. It does not download audio or train a model. The metadata table
+contains fake (`spoof`) recordings; binary training also needs real audio.
 
-The pilot uses 500 source IDs, with one real and one generated recording per ID.
-Fake clips are spread equally across the five generators. Both classes are
-resampled to mono 16 kHz and center-cropped to 8 seconds to avoid padding cues.
-Source IDs are randomly assigned 70%/15%/15% to training, validation, and test;
-the real and generated version of an ID always stay together. This pilot samples
-only two mirror shards and does not represent a full-dataset benchmark.
+## Prepare audio
 
-`train.py` trains two identical, randomly initialized residual CNNs using
-ResNet18-style block counts and narrower channels (16/32/64/128):
+Audio and checkpoints stay local and are ignored by Git. Respect the source
+datasets' terms. Our real audio comes from a community mirror, not an official
+Google audio release; IDs and timestamps are checked against MusicCaps metadata.
 
-- **Baseline:** original audio only.
-- **Augmented:** 50% original audio, with the rest divided between low-pass,
-  high-pass, and narrow-band suppression. All augmentations preserve the label.
-
-Inputs are normalized log-power STFT spectrograms. The narrow suppression band
-is the 500 Hz band with the largest mean real/fake spectral difference in the
-training set. It is exploratory: a dataset-specific spectral difference is not
-proof of an AI generation artifact. Both models use identical initial seeds,
-sample ordering, optimizer settings, and training budgets. Checkpoints are
-selected by clean validation balanced accuracy, with validation loss breaking
-ties. The test split is evaluated after both models are frozen.
-
-Outputs in `results/pilot/` include metrics, per-example test predictions,
-training histories, a robustness figure, training spectra, data provenance,
-the frozen source manifest, and local model checkpoints. Metrics include
-balanced accuracy, precision, recall, F1, and confusion matrices (fake is the
-positive class). Paired source-ID bootstrap intervals describe uncertainty in
-the improvement. They do not cover variation between training seeds.
-
-Evaluation compares clean audio, 4 kHz low-pass filtering, 300 Hz high-pass
-filtering, and the training-selected suppression band. These are known filter
-families during augmented training, so this measures robustness to those
-conditions rather than generalization to arbitrary unseen attacks. Different
-source IDs can still share an artist or song; artist-level disjointness is not
-established. Repeat across more data and seeds before drawing broad conclusions.
-
-The preparation script refuses to overwrite an existing manifest, and training
-refuses to overwrite completed metrics. Preserve the frozen splits and use a new
-output directory for another run. Audio, environments, caches, and checkpoints
-are excluded from Git; code and small result artifacts can be committed.
-
-## Preliminary results — November 30, 2026
-
-Six models were trained locally on the RTX 5070: baseline and augmented models
-for seeds 445, 446, and 447, with 20 epochs per run. Each run used the same
-700/150/150 train/validation/test examples, with no source-ID overlap. The notch
-band selected from training data was 500–1,000 Hz.
-
-Test balanced accuracy, mean ± sample standard deviation across training seeds:
-
-| Audio condition | Baseline | Augmented |
-| --- | ---: | ---: |
-| Clean | 88.2% ± 3.2 | 90.0% ± 3.1 |
-| Low-pass at 4 kHz | 82.0% ± 3.1 | 88.4% ± 3.3 |
-| High-pass at 300 Hz | 86.7% ± 1.3 | 89.6% ± 2.8 |
-| Suppress 500–1,000 Hz | 64.9% ± 16.7 | 90.2% ± 3.3 |
-
-![Three-seed pilot robustness comparison](results/summary/three_seed_robustness.png)
-
-Augmentation improved notch-condition balanced accuracy in all three runs, but
-the baseline's sensitivity to that condition varied substantially. These are
-preliminary results on 75 held-out pairs, not 450 independent test examples;
-every seed uses the same test set. Error bars show variation across three
-training seeds, not confidence intervals. The filter families were included
-during augmented training, and the notch band is not a verified AI artifact.
-More source IDs, unseen filtering conditions, and broader split checks are
-needed before making a general robustness claim.
-
-Per-run metrics, paired bootstrap intervals, training logs, and predictions are
-in `results/pilot*`; the three-seed summary and all four classification metrics
-are in `results/summary/three_seed_metrics.csv`. The exact environment is saved
-with each run. Trained checkpoint files and audio remain local and are ignored
-by Git.
-
-## Generator-held-out development study
-
-`generator_holdout.py` excludes one generator and all of its pilot source IDs
-from training and validation, then tests on 100 real/fake source pairs from that
-generator. Each fold has 350 training and 50 validation source pairs. These
-experiments reuse the pilot cohort and are development evidence, not a blind
-final test. Different generator folds have different source IDs.
+For the historical 500-source pilot:
 
 ```sh
-python generator_holdout.py --seed 445
-python generator_holdout.py --seed 446
-python generator_holdout.py --seed 447
-python summarize_transfer.py
+python prepare_data.py --groups 500 --seed 445
 ```
 
-Clean balanced accuracy, averaged across training seeds 445–447:
+This downloads two real-audio shards and selected fake ZIP members. It also
+creates the source IDs used to reserve fresh sources in later experiments.
 
-| Excluded generator | Baseline | Broad filters only | Broad filters + band suppression |
-| --- | ---: | ---: | ---: |
-| AudioLDM2 | 67.5% | 63.7% | 63.2% |
-| MusicGen | 61.7% | 61.8% | 63.8% |
-| MusicLDM | 59.8% | 61.0% | 63.3% |
-| Mustango | 88.2% | 89.7% | 88.2% |
-| Stable Audio Open | 58.5% | 56.0% | 57.0% |
-| Macro average | 67.1% | 66.4% | 67.1% |
-
-![Three-seed generator transfer](results/transfer-summary/three_seed_generator_transfer.png)
-
-The current augmentations do not consistently improve clean detection of an
-excluded generator. Their benefit on familiar filtering conditions must be
-reported separately. Single-seed random-EQ and temporal-centering ablations are
-also development diagnostics, not established improvements. The PSD diagnostic
-in `psd_baseline.py` provides a simple spectral classifier for checking whether
-long-term frequency statistics alone explain useful performance.
-
-## Expanded corpus and stronger clean baseline
-
-The complete FakeMusicCaps archive and all 18 available real-audio mirror shards
-have been downloaded and checksum-verified locally. Full ten-second preparation
-retains 4,572 matched source groups and 27,432 recordings after removing two
-source groups with exact duplicate audio. Each retained source has one real and
-five generated recordings. These are the available matched recordings, not all
-5,521 original MusicCaps IDs.
-
-`prepare_full_data.py` checks raw and processed audio for exact duplicates before
-splitting. External benchmark IDs take priority during deduplication; previous
-pilot exposure is inherited across duplicate groups. It reserves 676 final-test
-source IDs that were never in the pilot, plus 61 Suno-linked external source IDs.
-Every version of a source stays in the same role.
-
-The remaining full-data validation sources are split into checkpoint selection
-and development evaluation halves. Neither protected role enters training or
-development evaluation. The full clean experiment contains 18,954 training
-recordings and 2,028 recordings in each development split. Training uses all
-five fake variants with class-balanced sampling: approximately half the sampled
-examples are real and half fake. Batchwise loading keeps the corpus out of RAM.
-
-The larger baseline uses 64/128/256/512 channels (about 11.2 million parameters),
-ten-second inputs, a 512-point STFT with hop 128, Adam at 1e-4, batch size 16,
-and up to 60 epochs with validation-based early stopping. This is a stronger
-local reference, not an exact reproduction of a published benchmark.
+For the expanded corpus, download the official
+[FakeMusicCaps.zip](https://zenodo.org/records/15063698) to a local path such as
+`data/downloads/FakeMusicCaps.zip`, then download all 18 real-audio shards:
 
 ```sh
-python prepare_real_audio.py --seconds 10 --output data/full10
-python run_full_baseline.py --fake-zip "C:/Users/sawil/Downloads/FakeMusicCaps.zip"
+hf download jproboszcz/split-musiccaps --repo-type dataset --revision a5d8b1c5638a52b41c1ae3fd09f80c51c1a88816 --include "data/*.parquet" --local-dir data/downloads/musiccaps-full
+python prepare_full_data.py --fake-zip data/downloads/FakeMusicCaps.zip --output data/full10 --seconds 10 --external-ids results/data-audit/reserved-external-source-ids.json
+python build_full_experiment.py --data data/full10
 ```
 
-The runner preserves completed preparation/manifests and trains the clean
-baseline only. Its scores must be assessed before claiming that augmentation
-improves a strong baseline. Historical pilot scores remain separate.
+Replace the ZIP path with your own location. Preparation verifies checksums,
+removes exact duplicates by whole source group, and keeps all versions of each
+source together. It preserves existing inventories rather than replacing their
+splits. The tracked external-ID list reserves sources without downloading or
+evaluating Suno audio. See [findings.md](findings.md) for coverage and exclusions.
 
-The first full-data baseline (seed 445) stopped after 34 epochs and selected
-epoch 24 using clean validation. On 338 separate development source groups
-(338 real plus 1,690 fake recordings), its results were:
-
-| Development condition | Baseline balanced accuracy | Augmented balanced accuracy |
-| --- | ---: | ---: |
-| Original audio | 98.55% | 98.73% |
-| Low-pass 4 kHz | 97.90% | 97.90% |
-| High-pass 300 Hz | 98.88% | 98.96% |
-| Suppress training-selected 500–1,000 Hz band | 97.90% | 98.70% |
-
-Clean ordinary accuracy was 99.16%: 330/338 real and 1,681/1,690 fake clips were
-classified correctly. Clean fake-class precision/recall/F1 were
-99.53%/99.47%/99.50%. The source-bootstrap 95% interval for clean balanced
-accuracy was 97.69–99.32%; this does not measure training-seed variability.
-These are single-seed development results. Final and external evaluations have
-not been run. The stronger clean model is already robust on these filters, so
-the pilot's large augmentation gain must not be assumed to persist.
-
-The matched full-data augmented model was trained from scratch with the same
-configuration and seed. It stopped after 36 epochs and selected epoch 26.
-Clean ordinary accuracy was 99.26%, with 15 mistakes among 2,028 recordings.
-The paired clean balanced-accuracy difference was +0.18 percentage points
-(source-bootstrap 95% interval −0.39 to +0.77), so this run does not establish
-a clean-performance improvement. Band-suppression performance improved by
-0.80 percentage points (interval +0.15 to +1.57). These are pointwise intervals
-for one fitted model pair, not evidence across training seeds or independent
-generators. The low-pass result was unchanged in balanced accuracy. Replication
-and generator-held-out evaluation of the larger model remain necessary.
-
-![Full-data matched comparison](results/full-summary/development_results.png)
-
-The full-data PSD/logistic-regression diagnostic reached 97.99% clean
-development balanced accuracy (338 real and 1,690 fake recordings). This is a
-simple frequency-statistics reference, not a CNN or external-test result.
-
-`summarize_full_results.py` checks saved predictions against their manifests and
-reported metrics, then produces per-generator recalls and source-group bootstrap
-intervals. For a matched clean/augmented comparison, run:
+## Train the fixed full-data model pairs
 
 ```sh
-python summarize_full_results.py results/full-baseline/seed-445 results/full-augmented/seed-445
+python run_replications.py --seeds 445 446 447 --output-root results/local-full
 ```
 
-`inspect_training_spectra.py` examines only the 3,159 full-data training source
-groups. It records mean Welch spectra and narrow spectral differences repeated
-across two source halves. Candidate peaks are descriptive: musical pitches,
-codecs, and recording-source effects can produce peaks too. This analysis does
-not establish an architectural artifact or change the current augmentation.
+Each seed trains a baseline and mixed-augmentation model from scratch with the
+same data, architecture and training budget. Checkpoints are chosen using clean
+validation balanced accuracy. Published results have no Git-tracked weights;
+use a new output root when reproducing them. Completed results are preserved.
 
-The 99.8% result in [Afchar et al.](https://arxiv.org/html/2501.10111v1) uses FMA
-music and nine autoencoded reconstructions per track. That task, corpus, and
-representation differ from our generated MusicCaps experiment. We should seek
-a competitive clean baseline and explain protocol differences rather than
-claim a direct numerical reproduction.
-
-## Protected external benchmark
-
-[SunoCaps](https://www.kaggle.com/datasets/miguelcivit/sunocaps) contains four
-Suno V3 versions for each of 64 MusicCaps descriptions. The downloaded snapshot
-is verified by SHA-256. Forty-eight source IDs appeared in the earlier pilot;
-61 have available matched real audio, including 13 IDs never used in the pilot.
-All external source IDs and their FakeMusicCaps counterparts are excluded from
-future full-data model training and validation.
+To run only the original seed-445 baseline, preparation and training are also
+available through:
 
 ```sh
-python prepare_sunocaps.py
+python run_full_baseline.py --fake-zip data/downloads/FakeMusicCaps.zip --output results/local-baseline/seed-445
 ```
 
-This command prepares center-cropped ten-second audio and a protected manifest;
-it does not run predictions. Related versions must be grouped by source when
-estimating uncertainty. This older Suno V3 collection does not establish
-performance on current commercial generators, and source/codec differences
-remain possible confounds. See the
-[dataset paper](https://pmc.ncbi.nlm.nih.gov/articles/PMC11332804/) for provenance.
+## Evaluate frozen models on unfamiliar transformations
+
+The fixed protocol is [results/robustness-plan.json](results/robustness-plan.json).
+It evaluates only the existing development-evaluation sources, with identical
+transformations for both classes and all model comparisons. No retraining or
+threshold adjustment occurs. The prepared transformation cache uses about 13 GB.
+
+```sh
+python robustness.py --prepare
+python robustness.py --run results/local-full/seed-445 --output results/local-robustness/seed-445
+python robustness.py --run results/local-full/seed-446 --output results/local-robustness/seed-446
+python robustness.py --run results/local-full/seed-447 --output results/local-robustness/seed-447
+python summarize_robustness.py results/local-robustness/seed-445 results/local-robustness/seed-446 results/local-robustness/seed-447 --output results/local-robustness-summary
+```
+
+These commands save probabilities, confusion matrices, balanced accuracy,
+precision/recall/F1, per-generator results, and plots. Summary checks reproduce
+metrics from predictions and distinguish seed variability from paired
+source-bootstrap intervals. `--partial` explicitly labels incomplete summaries.
+Use `python SCRIPT.py --help` for additional options and diagnostics.
+
+## Data and literature
+
+- [FakeMusicCaps paper](https://doi.org/10.3390/jimaging11070242)
+- [Real-audio mirror](https://huggingface.co/datasets/jproboszcz/split-musiccaps)
+- [Original MusicCaps metadata](https://huggingface.co/datasets/google/MusicCaps)
+- [AI-Generated Music Detection and its Challenges](https://arxiv.org/abs/2501.10111)
+- [A Fourier Explanation of AI-music Artifacts](https://arxiv.org/abs/2506.19108)
