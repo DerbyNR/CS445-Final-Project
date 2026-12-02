@@ -33,6 +33,14 @@ def summarize(paths, output, partial=False):
     for field in ["manifest_sha256", "plan_sha256"]:
         if len({r["metadata"][field] for r in reports}) != 1:
             raise ValueError(f"Runs disagree on {field}")
+    configurations = []
+    for report in reports:
+        original = json.loads((Path(report["metadata"]["run"])/"metrics.json").read_text())
+        if original["metadata"]["config"]["seed"] != report["metadata"]["seed"]:
+            raise ValueError("Evaluation seed differs from checkpoint training seed")
+        configurations.append({k:v for k,v in original["metadata"]["config"].items() if k not in ["seed","output","models"]})
+    if any(config != configurations[0] for config in configurations):
+        raise ValueError("Training protocol differs across the compared models/seeds")
     records = development_rows("data/full10/experiments/clean/manifest.csv")
     if digest("data/full10/experiments/clean/manifest.csv") != reports[0]["metadata"]["manifest_sha256"]:
         raise ValueError("Development manifest differs from the evaluated corpus")
@@ -105,16 +113,22 @@ def summarize(paths, output, partial=False):
              "uncertainty": "SD is variability across training seeds. Pointwise source-bootstrap intervals are conditional on these fitted models and preserve source/model pairing, averaged across seeds; not combined seed/source uncertainty or multiplicity corrected.",
              "evaluations": list(map(str,paths)), "source_sha256": digest(__file__)}
     (output / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
-    labels = [c.replace("train_selected_notch", "familiar notch 500-1000").replace("_", " ") for c in ALL]
+    names = {"clean":"Original audio", "lowpass_4000":"Low-pass, 4 kHz", "highpass_300":"High-pass, 300 Hz",
+             "train_selected_notch":"Suppress 500–1,000 Hz (familiar)", "lowpass_2000":"Low-pass, 2 kHz",
+             "highpass_800":"High-pass, 800 Hz", "notch_2000_2500":"Suppress 2,000–2,500 Hz",
+             "notch_4500_5000":"Suppress 4,500–5,000 Hz", "noise_snr30":"White noise, 30 dB SNR",
+             "noise_snr20":"White noise, 20 dB SNR", "pitch_minus2":"Pitch −2 semitones",
+             "pitch_plus2":"Pitch +2 semitones", "mp3_128":"MP3, 128 kbps", "mp3_64":"MP3, 64 kbps"}
+    labels = [names[c] for c in ALL]
     fig, ax = plt.subplots(figsize=(10, 8), layout="constrained")
     for model, color, marker in [("baseline", "#245c86", "o"), ("augmented", "#d28135", "s"), ("psd", "#777777", "^")]:
         rows = [next((r for r in summary if r["model"]==model and r["condition"]==c), None) for c in ALL]
         if rows[0] is None:
             continue
         ax.errorbar([100*r["mean_balanced_accuracy"] for r in rows], np.arange(len(ALL)),
-                    xerr=[100*r["sd_balanced_accuracy"] for r in rows], fmt=marker, color=color, capsize=3, label=model)
+                    xerr=[100*r["sd_balanced_accuracy"] for r in rows], fmt=marker, color=color, capsize=3, label="PSD (one fixed reference)" if model=="psd" else model)
     ax.axhline(3.5, color="gray", linestyle="--", linewidth=1)
-    ax.set(yticks=range(len(ALL)), yticklabels=labels, xlabel="Balanced accuracy (%); error bars = SD across training seeds",
+    ax.set(yticks=range(len(ALL)), yticklabels=labels, xlabel="Balanced accuracy (%); CNN error bars = SD across training seeds",
            xlim=(0, 102), title=f"Frozen development evaluation: {len(seeds)} CNN training seed(s), {len(groups)} source groups")
     ax.invert_yaxis()
     ax.legend()

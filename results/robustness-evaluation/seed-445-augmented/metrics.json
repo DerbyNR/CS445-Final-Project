@@ -1,0 +1,282 @@
+{
+  "metadata": {
+    "run": "results\\full-augmented\\seed-445",
+    "seed": 445,
+    "plan_sha256": "289ba94624a8288c68dbcb4ea34a29fd3b07207cec1c5d48c82a8265dbdf88a4",
+    "manifest_sha256": "796a5075d5cd60d6600146990779e8ed50b2df8169df6977a290da7e485f0cbe",
+    "source_sha256": "6637abb08143beac156000e65cc85b7ebb232b8b125caffcca9448e2e601f10a",
+    "checkpoint_sha256": {
+      "augmented": "46711181b3941cf698bec9946b3b21d1182a1b84e6b56bbbf702718d9ab4b979"
+    },
+    "cache": {
+      "manifest_sha256": "796a5075d5cd60d6600146990779e8ed50b2df8169df6977a290da7e485f0cbe",
+      "plan_sha256": "289ba94624a8288c68dbcb4ea34a29fd3b07207cec1c5d48c82a8265dbdf88a4",
+      "source_sha256": "6637abb08143beac156000e65cc85b7ebb232b8b125caffcca9448e2e601f10a",
+      "ffmpeg_sha256": "3256173f3f8bffd7df12227c68adf68025edb1832273a9530688a7bb1ed8edec",
+      "ffmpeg_version": "9.0.2-essentials_build-www.gyan.dev",
+      "records": 2028,
+      "source_groups": 338,
+      "conditions": [
+        "lowpass_2000",
+        "highpass_800",
+        "notch_2000_2500",
+        "notch_4500_5000",
+        "noise_snr30",
+        "noise_snr20",
+        "pitch_minus2",
+        "pitch_plus2",
+        "mp3_128",
+        "mp3_64"
+      ],
+      "cache_manifest_sha256": "2bd22836bcb7e27adac35c59e1b25d8b7cd371d3c20408e331b6da86db30ffc9",
+      "evaluation_status": "Development only; Suno and final-test audio excluded"
+    },
+    "psd_sha256": null,
+    "threshold": 0.5,
+    "predictions_sha256": "9557decba521f3625e27ca0751af5e77d2ccdf1bdb89372287879ad67ca56383",
+    "selection": "Frozen clean-validation checkpoints; no fitting or threshold changes",
+    "evaluation_status": "Reused development cohort; novel transformations for these frozen models; not a blind final test"
+  },
+  "scores": {
+    "augmented": {
+      "clean": {
+        "balanced_accuracy": 0.9872781065088758,
+        "precision": 0.9958555358200119,
+        "recall": 0.9952662721893492,
+        "f1": 0.995560816809707,
+        "confusion_matrix": [
+          [
+            331,
+            7
+          ],
+          [
+            8,
+            1682
+          ]
+        ],
+        "loss": 0.020754181489399386
+      },
+      "lowpass_4000": {
+        "balanced_accuracy": 0.9789940828402367,
+        "precision": 0.9946204423191871,
+        "recall": 0.9846153846153847,
+        "f1": 0.9895926256318763,
+        "confusion_matrix": [
+          [
+            329,
+            9
+          ],
+          [
+            26,
+            1664
+          ]
+        ],
+        "loss": 0.040366574645053215
+      },
+      "highpass_300": {
+        "balanced_accuracy": 0.9896449704142012,
+        "precision": 0.9970326409495549,
+        "recall": 0.9940828402366864,
+        "f1": 0.9955555555555555,
+        "confusion_matrix": [
+          [
+            333,
+            5
+          ],
+          [
+            10,
+            1680
+          ]
+        ],
+        "loss": 0.018290991538511624
+      },
+      "train_selected_notch": {
+        "balanced_accuracy": 0.98698224852071,
+        "precision": 0.9964328180737217,
+        "recall": 0.991715976331361,
+        "f1": 0.9940688018979834,
+        "confusion_matrix": [
+          [
+            332,
+            6
+          ],
+          [
+            14,
+            1676
+          ]
+        ],
+        "loss": 0.027116319387641134
+      },
+      "lowpass_2000": {
+        "balanced_accuracy": 0.9349112426035503,
+        "precision": 0.982360097323601,
+        "recall": 0.9556213017751479,
+        "f1": 0.9688062387522496,
+        "confusion_matrix": [
+          [
+            309,
+            29
+          ],
+          [
+            75,
+            1615
+          ]
+        ],
+        "loss": 0.13291480598872055
+      },
+      "highpass_800": {
+        "balanced_accuracy": 0.991715976331361,
+        "precision": 0.9976275207591934,
+        "recall": 0.9952662721893492,
+        "f1": 0.9964454976303317,
+        "confusion_matrix": [
+          [
+            334,
+            4
+          ],
+          [
+            8,
+            1682
+          ]
+        ],
+        "loss": 0.016219811198578682
+      },
+      "notch_2000_2500": {
+        "balanced_accuracy": 0.9875739644970414,
+        "precision": 0.9970202622169249,
+        "recall": 0.9899408284023669,
+        "f1": 0.9934679334916865,
+        "confusion_matrix": [
+          [
+            333,
+            5
+          ],
+          [
+            17,
+            1673
+          ]
+        ],
+        "loss": 0.029971758797791185
+      },
+      "notch_4500_5000": {
+        "balanced_accuracy": 0.9772189349112426,
+        "precision": 0.9940227136879857,
+        "recall": 0.9840236686390532,
+        "f1": 0.9889979185251264,
+        "confusion_matrix": [
+          [
+            328,
+            10
+          ],
+          [
+            27,
+            1663
+          ]
+        ],
+        "loss": 0.053615627796409826
+      },
+      "noise_snr30": {
+        "balanced_accuracy": 0.7106508875739646,
+        "precision": 0.9986072423398329,
+        "recall": 0.4242603550295858,
+        "f1": 0.595514950166113,
+        "confusion_matrix": [
+          [
+            337,
+            1
+          ],
+          [
+            973,
+            717
+          ]
+        ],
+        "loss": 3.2892555677914292
+      },
+      "noise_snr20": {
+        "balanced_accuracy": 0.5692307692307692,
+        "precision": 1.0,
+        "recall": 0.13846153846153847,
+        "f1": 0.24324324324324326,
+        "confusion_matrix": [
+          [
+            338,
+            0
+          ],
+          [
+            1456,
+            234
+          ]
+        ],
+        "loss": 5.813156180598091
+      },
+      "pitch_minus2": {
+        "balanced_accuracy": 0.6121301775147929,
+        "precision": 0.9772209567198178,
+        "recall": 0.25384615384615383,
+        "f1": 0.40300610615312354,
+        "confusion_matrix": [
+          [
+            328,
+            10
+          ],
+          [
+            1261,
+            429
+          ]
+        ],
+        "loss": 5.541525643252762
+      },
+      "pitch_plus2": {
+        "balanced_accuracy": 0.5934911242603551,
+        "precision": 0.9855491329479769,
+        "recall": 0.2017751479289941,
+        "f1": 0.3349705304518664,
+        "confusion_matrix": [
+          [
+            333,
+            5
+          ],
+          [
+            1349,
+            341
+          ]
+        ],
+        "loss": 5.6104249389919305
+      },
+      "mp3_128": {
+        "balanced_accuracy": 0.9813609467455622,
+        "precision": 0.9946460440214159,
+        "recall": 0.9893491124260355,
+        "f1": 0.9919905072678731,
+        "confusion_matrix": [
+          [
+            329,
+            9
+          ],
+          [
+            18,
+            1672
+          ]
+        ],
+        "loss": 0.038182497280443185
+      },
+      "mp3_64": {
+        "balanced_accuracy": 0.9745562130177514,
+        "precision": 0.9945717732207479,
+        "recall": 0.9757396449704142,
+        "f1": 0.9850657108721624,
+        "confusion_matrix": [
+          [
+            329,
+            9
+          ],
+          [
+            41,
+            1649
+          ]
+        ],
+        "loss": 0.05727006300376394
+      }
+    }
+  }
+}

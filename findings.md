@@ -97,10 +97,10 @@ plots and source snapshots remain in their results directories.
 ## Full-data model pair: seed 445
 
 Ten-second inputs, log-power STFT (FFT512, hop128), residual CNN with
-64/128/256/512 channels and 11,171,266 parameters. Adam1e-4, batch16, up to60
-epochs, early stopping after10 epochs without a better clean-validation
-checkpoint. Baseline stopped after34 epochs and selected24; augmented stopped
-after36 and selected26.
+64/128/256/512 channels and 11,171,266 parameters. Adam with learning rate 1e-4,
+batch size 16, up to 60 epochs, and early stopping after 10 epochs without a
+better clean-validation checkpoint. Baseline stopped after 34 epochs and selected
+24; augmented stopped after 36 and selected 26.
 
 Mixed augmentation uses 50% original audio and equal shares of low-pass
 (3–7 kHz), high-pass (100–500 Hz), and training-derived 500–1,000 Hz suppression.
@@ -117,23 +117,23 @@ one factor: data, width, duration, STFT hop and optimizer changed together.
 
 ![Full-data seed445](results/full-summary/development_results.png)
 
-Clean ordinary accuracy: 99.16% baseline and99.26% augmented (17 versus15 errors
-among2,028 recordings). Clean BA difference +0.18 percentage points, paired
-source-bootstrap95% interval −0.39 to+0.77. Band-suppression difference +0.80
-points, interval +0.15 to+1.57. These pointwise intervals condition on this one
+Clean ordinary accuracy: 99.16% baseline and 99.26% augmented (17 versus 15 errors
+among 2,028 recordings). Clean BA difference +0.18 percentage points, paired
+source-bootstrap 95% interval −0.39 to +0.77. Band-suppression difference +0.80
+points, interval +0.15 to +1.57. These pointwise intervals condition on this one
 fitted pair; they do not measure training randomness or correct for testing
 multiple conditions. The stronger baseline is already robust on these filters.
 
 ## Spectral diagnostics and the literature connection
 
-A StandardScaler + logistic regression classifier on4096 log Welch-PSD bins
+A StandardScaler + logistic regression classifier on 4,096 log Welch-PSD bins
 achieved **97.99% clean development BA** on the same full-data split. Its C value
 was selected using clean validation. This shows long-term spectral statistics
 are informative; it does not prove the CNN uses those same statistics or that
 their origin is necessarily architectural rather than musical/source-related.
 
 The suppression band was chosen by the largest absolute mean real/fake spectral
-difference among500Hz candidate bands using training audio only. It is
+difference among 500 Hz candidate bands using training audio only. It is
 **data-driven band suppression**, not verified architectural-artifact removal.
 The finer-resolution training-only audit records repeated spectral differences;
 musical pitch and codecs remain alternative explanations.
@@ -145,7 +145,7 @@ patterns to decoder upsampling structure. Mapping actual decoder configurations
 to predicted peaks and testing selective suppression is future work. Our current
 band selection does not implement that architecture-derived method.
 
-The99.8% result in [Afchar et al.](https://arxiv.org/abs/2501.10111) used FMA and
+The 99.8% result in [Afchar et al.](https://arxiv.org/abs/2501.10111) used FMA and
 autoencoded reconstructions under a different task/protocol. Our results are not
 a direct reproduction or a numerical comparison on the same benchmark.
 
@@ -154,7 +154,7 @@ a direct reproduction or a numerical comparison on the same benchmark.
 The [fixed plan](results/robustness-plan.json) was recorded before viewing the
 new transformation outcomes. It follows earlier development results and is not
 preregistration. Checkpoints and thresholds remain frozen during evaluation.
-Seeds446/447 repeat the same full-data baseline/augmentation configuration.
+Seeds 446/447 repeat the same full-data baseline/augmentation configuration.
 
 Familiar filters remain reference conditions. New tests include cutoffs outside
 training ranges, new suppression bands, white noise at30/20dB SNR, nominal±2
@@ -165,9 +165,26 @@ eliminate different prior compression histories. No new manipulation is added
 to training in this stage.
 
 <!-- ROBUSTNESS_RESULTS_START -->
-The evaluation and replications are running. Results will be inserted after the
-saved predictions and cross-seed comparison have been audited. No conclusions
-about unfamiliar transformations are claimed yet.
+The seed-445 evaluation is complete and audited; the two additional training
+seed pairs are running. Preliminary single-pair balanced accuracy:
+
+| Unfamiliar condition | Baseline | Augmented |
+| --- | ---: | ---: |
+| White noise, 30 dB SNR | 72.34% | 71.07% |
+| White noise, 20 dB SNR | 59.79% | 56.92% |
+| Pitch −2 semitones | 58.28% | 61.21% |
+| Pitch +2 semitones | 58.76% | 59.35% |
+| MP3, 128 kbps | 96.60% | 98.14% |
+| MP3, 64 kbps | 95.38% | 97.46% |
+
+This first pair shows condition-dependent transfer: better MP3 results but worse
+noise results, with both models weak on pitch shifts. At 20 dB noise, baseline
+real recall is 100% but fake recall only 19.59%: missed fakes drive the failure.
+The PSD reference gets 82.31% BA on this noise condition but 58.49% on MP3
+64 kbps, so similar clean performance does not imply identical failure modes.
+These preliminary findings must not be presented as three-seed results.
+All fourteen conditions and paired source-bootstrap intervals are in
+[the partial summary](results/robustness-partial-445/audit.json).
 <!-- ROBUSTNESS_RESULTS_END -->
 
 ## Reserved next-stage evaluation

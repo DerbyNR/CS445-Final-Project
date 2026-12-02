@@ -1,0 +1,15 @@
+augmented/clean: balanced accuracy=0.9873
+augmented/lowpass_4000: balanced accuracy=0.9790
+augmented/highpass_300: balanced accuracy=0.9896
+augmented/train_selected_notch: balanced accuracy=0.9870
+augmented/lowpass_2000: balanced accuracy=0.9349
+augmented/highpass_800: balanced accuracy=0.9917
+augmented/notch_2000_2500: balanced accuracy=0.9876
+augmented/notch_4500_5000: balanced accuracy=0.9772
+augmented/noise_snr30: balanced accuracy=0.7107
+augmented/noise_snr20: balanced accuracy=0.5692
+augmented/pitch_minus2: balanced accuracy=0.6121
+augmented/pitch_plus2: balanced accuracy=0.5935
+augmented/mp3_128: balanced accuracy=0.9814
+augmented/mp3_64: balanced accuracy=0.9746
+Completed results\robustness-evaluation\seed-445-augmented

@@ -1,0 +1,171 @@
+{
+  "status": "Preliminary partial summary",
+  "seeds": [
+    445
+  ],
+  "audit": "All metrics, probability thresholds, source/version coverage, plan and manifest hashes passed",
+  "source_groups": 338,
+  "suno_and_final_test": "Not evaluated",
+  "comparisons": {
+    "clean": {
+      "mean_augmented_minus_baseline": 0.0017751479289942473,
+      "per_seed_difference": {
+        "445": 0.0017751479289942473
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.003853550295858079,
+        0.007692307692307776
+      ]
+    },
+    "lowpass_4000": {
+      "mean_augmented_minus_baseline": 1.1102230246251565e-16,
+      "per_seed_difference": {
+        "445": 1.1102230246251565e-16
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.00917159763313613,
+        0.009467455621301801
+      ]
+    },
+    "highpass_300": {
+      "mean_augmented_minus_baseline": 0.0008875739644970126,
+      "per_seed_difference": {
+        "445": 0.0008875739644970126
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.005621301775147858,
+        0.007107988165680422
+      ]
+    },
+    "train_selected_notch": {
+      "mean_augmented_minus_baseline": 0.007988165680473447,
+      "per_seed_difference": {
+        "445": 0.007988165680473447
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        0.0014792899408283544,
+        0.015680473372781112
+      ]
+    },
+    "lowpass_2000": {
+      "mean_augmented_minus_baseline": 0.01213017751479295,
+      "per_seed_difference": {
+        "445": 0.01213017751479295
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.0026775147928994316,
+        0.02692307692307694
+      ]
+    },
+    "highpass_800": {
+      "mean_augmented_minus_baseline": 0.004142011834319614,
+      "per_seed_difference": {
+        "445": 0.004142011834319614
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.0032544378698224907,
+        0.01183431952662728
+      ]
+    },
+    "notch_2000_2500": {
+      "mean_augmented_minus_baseline": 0.009763313609467472,
+      "per_seed_difference": {
+        "445": 0.009763313609467472
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        0.002366863905325478,
+        0.017455621301775144
+      ]
+    },
+    "notch_4500_5000": {
+      "mean_augmented_minus_baseline": -0.002366863905325478,
+      "per_seed_difference": {
+        "445": -0.002366863905325478
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.012130177514792843,
+        0.007100591715976323
+      ]
+    },
+    "noise_snr30": {
+      "mean_augmented_minus_baseline": -0.012721893491124181,
+      "per_seed_difference": {
+        "445": -0.012721893491124181
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.02189349112426031,
+        -0.0035502958579882726
+      ]
+    },
+    "noise_snr20": {
+      "mean_augmented_minus_baseline": -0.028698224852071075,
+      "per_seed_difference": {
+        "445": -0.028698224852071075
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.03550295857988173,
+        -0.022485207100591653
+      ]
+    },
+    "pitch_minus2": {
+      "mean_augmented_minus_baseline": 0.029289940828402417,
+      "per_seed_difference": {
+        "445": 0.029289940828402417
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        0.017751479289940808,
+        0.040828402366863914
+      ]
+    },
+    "pitch_plus2": {
+      "mean_augmented_minus_baseline": 0.00591715976331364,
+      "per_seed_difference": {
+        "445": 0.00591715976331364
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        -0.004437869822485174,
+        0.016863905325443795
+      ]
+    },
+    "mp3_128": {
+      "mean_augmented_minus_baseline": 0.015384615384615441,
+      "per_seed_difference": {
+        "445": 0.015384615384615441
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        0.007692307692307665,
+        0.02337278106508867
+      ]
+    },
+    "mp3_64": {
+      "mean_augmented_minus_baseline": 0.020710059171597628,
+      "per_seed_difference": {
+        "445": 0.020710059171597628
+      },
+      "sd_difference_across_seeds": null,
+      "paired_source_bootstrap_95_ci": [
+        0.011538461538461497,
+        0.02988165680473376
+      ]
+    }
+  },
+  "uncertainty": "SD is variability across training seeds. Pointwise source-bootstrap intervals are conditional on these fitted models and preserve source/model pairing, averaged across seeds; not combined seed/source uncertainty or multiplicity corrected.",
+  "evaluations": [
+    "results/robustness-evaluation/seed-445-baseline",
+    "results/robustness-evaluation/seed-445-augmented"
+  ],
+  "source_sha256": "3499eb1451e81c82c85d1cfffd28dfd45964431248b14c97fc505a38666e6cf0"
+}
