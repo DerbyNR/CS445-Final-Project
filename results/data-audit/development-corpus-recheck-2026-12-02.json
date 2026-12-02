@@ -1,0 +1,12 @@
+{
+  "date": "2026-12-02",
+  "manifest_sha256": "796a5075d5cd60d6600146990779e8ed50b2df8169df6977a290da7e485f0cbe",
+  "verified_recordings": 23010,
+  "split_counts": {
+    "train": 18954,
+    "val": 2028,
+    "test": 2028
+  },
+  "all_processed_audio_hashes_match_preparation": true,
+  "protected_final_or_external_audio_read": false
+}

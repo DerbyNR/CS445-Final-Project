@@ -33,12 +33,19 @@ def main():
     parser.add_argument("--multi-variants", action="store_true")
     parser.add_argument("--clean-only", action="store_true")
     parser.add_argument("--lazy-audio", action="store_true")
+    parser.add_argument("--model-prefix", help="Filename prefix under data/psd_models; defaults to the output folder name")
     args = parser.parse_args()
     torch.set_num_threads(4)
     out = Path(args.output)
     out.mkdir(parents=True, exist_ok=True)
     if (out / "metrics.json").exists():
         raise SystemExit("Diagnostic results already exist; preserving this run")
+    model_prefix = args.model_prefix or out.name
+    if Path(model_prefix).name != model_prefix:
+        raise SystemExit("--model-prefix must be a filename prefix, not a path")
+    folds = ["cohort"] if args.single_cohort else ["pilot", *GENERATORS]
+    if any((Path("data/psd_models") / f"{model_prefix}-{fold}.joblib").exists() for fold in folds):
+        raise SystemExit("PSD model files already exist; preserving them. Choose a new --model-prefix.")
     manifest = Path(args.manifest)
     records, waveforms, labels = load_data(manifest, lazy=args.lazy_audio, seconds=args.seconds, paired=not args.multi_variants)
     train_ids = torch.tensor([i for i, r in enumerate(records) if r["split"] == "train"])
@@ -62,7 +69,7 @@ def main():
     lookup = {(r["group_id"], r["generator"]): i for i, r in enumerate(records)}
     y = labels.numpy()
     reports, rows = {}, []
-    for fold in (["cohort"] if args.single_cohort else ["pilot", *GENERATORS]):
+    for fold in folds:
         if fold in ["pilot", "cohort"]:
             fold_records = records
         else:
@@ -82,7 +89,7 @@ def main():
             if score > best_score:
                 best, best_score = model, score
         Path("data/psd_models").mkdir(parents=True, exist_ok=True)
-        joblib.dump(best, Path("data/psd_models") / f"{out.name}-{fold}.joblib")
+        joblib.dump(best, Path("data/psd_models") / f"{model_prefix}-{fold}.joblib")
         reports[fold] = {"validation_trials": trials, "test": {}}
         for condition in conditions:
             probabilities = best.predict_proba(features[condition][splits["test"]])[:, 1]

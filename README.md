@@ -122,6 +122,18 @@ metrics from predictions and distinguish seed variability from paired
 source-bootstrap intervals. `--partial` explicitly labels incomplete summaries.
 Use `python SCRIPT.py --help` for additional options and diagnostics.
 
+To reproduce the optional frozen PSD reference on a fresh checkout, fit it on
+the same development manifest before evaluation:
+
+```sh
+python psd_baseline.py --manifest data/full10/experiments/clean/manifest.csv --seconds 10 --single-cohort --multi-variants --clean-only --lazy-audio --output results/local-psd --model-prefix full-psd-diagnostic
+```
+
+Then add `--include-psd` to the seed-445 evaluation command above. Its local
+model file is `data/psd_models/full-psd-diagnostic-cohort.joblib`; an existing
+reference is preserved rather than overwritten. Evaluate this one fitted
+reference once, not as three independently trained PSD models.
+
 ## Data and literature
 
 - [FakeMusicCaps paper](https://doi.org/10.3390/jimaging11070242)
