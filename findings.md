@@ -96,7 +96,7 @@ plots and source snapshots remain in their results directories.
 
 ## Full-data model pair: seed 445
 
-Ten-second inputs, log-power STFT (FFT512, hop128), residual CNN with
+Ten-second inputs, log-power STFT (FFT size 512, hop 128), residual CNN with
 64/128/256/512 channels and 11,171,266 parameters. Adam with learning rate 1e-4,
 batch size 16, up to 60 epochs, and early stopping after 10 epochs without a
 better clean-validation checkpoint. Baseline stopped after 34 epochs and selected
@@ -115,7 +115,7 @@ one factor: data, width, duration, STFT hop and optimizer changed together.
 | High-pass 300 Hz | 98.88% | 98.96% |
 | Suppress 500–1,000 Hz | 97.90% | 98.70% |
 
-![Full-data seed445](results/full-summary/development_results.png)
+![Full-data seed 445](results/full-summary/development_results.png)
 
 Clean ordinary accuracy: 99.16% baseline and 99.26% augmented (17 versus 15 errors
 among 2,028 recordings). Clean BA difference +0.18 percentage points, paired
@@ -157,8 +157,8 @@ preregistration. Checkpoints and thresholds remain frozen during evaluation.
 Seeds 446/447 repeat the same full-data baseline/augmentation configuration.
 
 Familiar filters remain reference conditions. New tests include cutoffs outside
-training ranges, new suppression bands, white noise at30/20dB SNR, nominal±2
-semitone pitch shifts with duration correction, and MP3 at128/64kbps. The same
+training ranges, new suppression bands, white noise at 30/20 dB SNR, nominal ±2
+semitone pitch shifts with duration correction, and MP3 at 128/64 kbps. The same
 transformed recordings are used for both classes, models and training seeds.
 Applying the same new codec to both classes tests sensitivity but does not
 eliminate different prior compression histories. No new manipulation is added
@@ -190,9 +190,9 @@ All fourteen conditions and paired source-bootstrap intervals are in
 ## Reserved next-stage evaluation
 
 Suno is deliberately deferred at the user's request. Its prepared benchmark has
-61 real and243 fake clips from61 source groups. All are excluded from full-data
-training/validation;48 source IDs appeared in the earlier pilot and13 are fresh
+61 real and 243 fake clips from 61 source groups. All are excluded from full-data
+training/validation; 48 source IDs appeared in the earlier pilot and 13 are fresh
 relative to the whole project. Future evaluation should report both the whole
 set and the fresh subset, with related versions grouped for uncertainty.
-This older2024 SunoV3 set does not establish performance on current generators.
-The separate676-source final test also remains unused.
+This older 2024 Suno V3 set does not establish performance on current generators.
+The separate 676-source final test also remains unused.
