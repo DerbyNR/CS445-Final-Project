@@ -82,7 +82,8 @@ def ffmpeg_audio(audio, condition, executable):
     semitones = -2 if condition == "pitch_minus2" else 2
     padding = 2*RATE
     padded = np.pad(audio, (padding, padding), mode="reflect")
-    effect = f"rubberband=tempo=1:pitch={2**(semitones/12):.12f}"
+    shifted_rate = round(RATE * 2**(semitones/12))
+    effect = f"asetrate={shifted_rate},aresample={RATE},atempo={RATE/shifted_rate:.12f}"
     result = subprocess.run(command + input_options + ["-af", effect, "-f", "f32le", "-acodec", "pcm_f32le", "pipe:1"],
                             input=padded.astype("<f4").tobytes(), capture_output=True, check=True)
     output = np.frombuffer(result.stdout, dtype="<f4")[padding:padding+len(audio)].copy()

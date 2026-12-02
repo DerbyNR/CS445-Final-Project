@@ -9,7 +9,7 @@
   "novel_severity_within_filter_family": ["lowpass_2000", "highpass_800"],
   "novel_bands_within_filter_family": ["notch_2000_2500", "notch_4500_5000"],
   "novel_transform_families": ["noise_snr30", "noise_snr20", "pitch_minus2", "pitch_plus2", "mp3_128", "mp3_64"],
-  "implementation": "Same fixed transformations for both classes and all model/seed comparisons. Fourth-order magnitude low/high-pass responses; 500Hz notches with100Hz shoulders. White noise scaled to exact30/20dB SNR using deterministic source/version/condition seeds. FFmpeg Rubber Band pitch shifting at tempo1 with two-second reflected context removed after processing. libmp3lame64/128kbps on both classes, seekable gapless files, temporary gain prevents clipping and is reversed. Fixed16kHz mono ten-second inputs.",
+  "implementation": "Same fixed transformations for both classes and all model/seed comparisons. Fourth-order magnitude low/high-pass responses; 500Hz notches with100Hz shoulders. White noise scaled to exact30/20dB SNR using deterministic source/version/condition seeds. FFmpeg rate shift plus inverse tempo correction for nominal plus/minus2 semitones; calibrated on440Hz tones, two-second reflected context removed after processing. libmp3lame64/128kbps on both classes, seekable gapless files, temporary gain prevents clipping and is reversed. Fixed16kHz mono ten-second inputs.",
   "codec_interpretation": "Symmetric new re-encoding is a sensitivity control, not elimination of pre-existing source/codec history.",
   "threshold": 0.5,
   "primary_metric": "Balanced accuracy, averaged across all three training seeds; report each condition and per-seed differences without selecting a winning seed.",
