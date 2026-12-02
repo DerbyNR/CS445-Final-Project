@@ -1,5 +1,7 @@
-...................
+Completed full-data clean baseline. Development clean balanced accuracy: 0.9
+Protected final and external tests have not been evaluated.
+......................
 ----------------------------------------------------------------------
-Ran 19 tests in 3.279s
+Ran 22 tests in 3.410s
 
 OK

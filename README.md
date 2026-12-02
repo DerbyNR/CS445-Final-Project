@@ -28,7 +28,7 @@ Activate with `.\.venv\Scripts\Activate.ps1` in Windows PowerShell, or
 ```sh
 python -m pip install torch==2.11.0 --index-url https://download.pytorch.org/whl/cu128
 python -m pip install -r requirements.txt
-python -m unittest test_training.py test_robustness.py
+python -m unittest test_training.py test_robustness.py test_runners.py
 ```
 
 `imageio-ffmpeg` supplies the FFmpeg binary used for pitch shifting and MP3

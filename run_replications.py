@@ -21,6 +21,8 @@ def main():
             report = json.loads((output/"metrics.json").read_text())
             if report["metadata"]["config"]["seed"] != seed or not {"baseline","augmented"}.issubset(report):
                 raise ValueError("Existing results are not the requested model pair")
+            if any(not (output/f"{name}.pt").exists() for name in ["baseline","augmented"]):
+                raise SystemExit("Published metrics exist without local weights. Use --output-root with a new directory to reproduce training.")
             print(f"Preserving completed seed{seed}; checkpoints remain local", flush=True)
             continue
         run([sys.executable,"-u","train.py","--manifest","data/full10/experiments/clean/manifest.csv",
