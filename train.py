@@ -1,7 +1,9 @@
-"""Train matched residual CNN pilots and evaluate spectral robustness.
+"""Train residual CNN baselines on source-disjoint development manifests.
 
-The test split is evaluated only after both checkpoints have been selected using
-clean validation balanced accuracy. No pretrained weights are used.
+The development split is evaluated only after checkpoints have been selected
+using clean validation balanced accuracy. No pretrained weights are used.
+Existing filter utilities remain available, but do not implement verified
+generator-fingerprint suppression. The default run trains a baseline only.
 """
 
 import argparse
@@ -340,23 +342,23 @@ def make_figures(results, spectra, out):
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--epochs", type=int, default=20)
-    parser.add_argument("--batch-size", type=int, default=32)
-    parser.add_argument("--lr", type=float, default=.001)
+    parser.add_argument("--epochs", type=int, default=60)
+    parser.add_argument("--batch-size", type=int, default=16)
+    parser.add_argument("--lr", type=float, default=.0001)
     parser.add_argument("--seed", type=int, default=445)
-    parser.add_argument("--output", default="results/pilot")
-    parser.add_argument("--manifest", default="data/manifest.csv")
+    parser.add_argument("--output", default="results/local-baseline/seed-445")
+    parser.add_argument("--manifest", default="data/full10/experiments/clean/manifest.csv")
     parser.add_argument("--augmentation", choices=["mixed", "broad", "equalizer"], default="mixed")
     parser.add_argument("--representation", choices=["logpower", "temporal"], default="logpower")
     parser.add_argument("--lazy-audio", action="store_true", help="Read audio by batch instead of loading the full cohort into RAM")
-    parser.add_argument("--seconds", type=int, choices=[8, 10], default=8)
-    parser.add_argument("--hop", type=int, choices=[128, 256, 320], default=320)
-    parser.add_argument("--width", type=int, choices=[16, 32, 64], default=16)
-    parser.add_argument("--initialization", choices=["default", "kaiming"], default="default")
-    parser.add_argument("--optimizer", choices=["adam", "adamw"], default="adamw")
-    parser.add_argument("--patience", type=int, default=0, help="Early-stop after this many epochs without an improved validation checkpoint; 0 disables")
-    parser.add_argument("--models", nargs="+", choices=["baseline", "augmented"], default=["baseline", "augmented"])
-    parser.add_argument("--class-balance", choices=["paired", "sample"], default="paired",
+    parser.add_argument("--seconds", type=int, choices=[8, 10], default=10)
+    parser.add_argument("--hop", type=int, choices=[128, 256, 320], default=128)
+    parser.add_argument("--width", type=int, choices=[16, 32, 64], default=64)
+    parser.add_argument("--initialization", choices=["default", "kaiming"], default="kaiming")
+    parser.add_argument("--optimizer", choices=["adam", "adamw"], default="adam")
+    parser.add_argument("--patience", type=int, default=10, help="Early-stop after this many epochs without an improved validation checkpoint; 0 disables")
+    parser.add_argument("--models", nargs="+", choices=["baseline", "augmented"], default=["baseline"])
+    parser.add_argument("--class-balance", choices=["paired", "sample"], default="sample",
                         help="sample uses all fake variants with class-balanced replacement sampling")
     args = parser.parse_args()
     out = Path(args.output)

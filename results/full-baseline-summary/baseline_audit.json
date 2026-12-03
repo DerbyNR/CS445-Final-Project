@@ -1,0 +1,43 @@
+{
+  "evaluation_status": "Saved baseline/clean development predictions only; no audio read or inference",
+  "seeds": [
+    445,
+    446,
+    447
+  ],
+  "inputs": [
+    {
+      "run": "results\\full-baseline\\seed-445",
+      "seed": 445,
+      "manifest_sha256": "796a5075d5cd60d6600146990779e8ed50b2df8169df6977a290da7e485f0cbe",
+      "metrics_sha256": "53c13b77524bb190b6593981f75aa51c4a53e470df61c0f8e2715b7cbe629ae1",
+      "predictions_sha256": "4f50ab0404e02149677a120efc107e36ec6850452f674a992698390517d31f39",
+      "executed_training_source_sha256": "0b927a05d9e8bcc04b513483ab778161f634fe2139c03b73d796901cc4296c3d"
+    },
+    {
+      "run": "results\\full-replications\\seed-446",
+      "seed": 446,
+      "manifest_sha256": "796a5075d5cd60d6600146990779e8ed50b2df8169df6977a290da7e485f0cbe",
+      "metrics_sha256": "894b987c1d7858fab286d0a506280123a28ee14c83f224e97cadb2f7f7443e39",
+      "predictions_sha256": "4158905bafeae151e4ced7fdbe1059848be7b344ac246908fada62d21cdd3a94",
+      "executed_training_source_sha256": "c5ed7a0a75ffff99dd9336399955b98a5d91ab2880de3f791d5e2429230b0139"
+    },
+    {
+      "run": "results\\full-replications\\seed-447",
+      "seed": 447,
+      "manifest_sha256": "796a5075d5cd60d6600146990779e8ed50b2df8169df6977a290da7e485f0cbe",
+      "metrics_sha256": "5413de828753a8396ca5853a33c2296916d25c61ba9dbf4a4d04d98c85840bd2",
+      "predictions_sha256": "9f3fdf59a3d361789d413b241b82f3d9e014f4e59b57157199122ebdb93db3fb",
+      "executed_training_source_sha256": "c5ed7a0a75ffff99dd9336399955b98a5d91ab2880de3f791d5e2429230b0139"
+    }
+  ],
+  "prediction_and_manifest_audit": "passed",
+  "reported_models": [
+    "baseline"
+  ],
+  "reported_conditions": [
+    "clean"
+  ],
+  "uncertainty": "Sample SD across training seeds on one fixed source split",
+  "summary_source_sha256": "7053ea1fcfcca2a1e7b5d1feb0aca66e53d99fc6227013254fdb0e5d6362a13c"
+}

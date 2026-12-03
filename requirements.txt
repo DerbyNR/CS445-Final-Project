@@ -6,4 +6,3 @@ pyarrow
 scikit-learn
 matplotlib
 torch
-imageio-ffmpeg==0.8.2
