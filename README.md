@@ -66,6 +66,8 @@ python prepare_data.py --groups 500 --seed 445
 
 This downloads two real-audio shards and selected fake ZIP members. It also
 creates the source IDs used to reserve fresh sources in later experiments.
+Run this preparation step before the expanded-corpus recipe too: the full-data
+preparer uses its manifest and metadata to identify previously exposed sources.
 
 For the expanded corpus, download the official
 [FakeMusicCaps.zip](https://zenodo.org/records/15063698) to a local path such as
