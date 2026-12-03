@@ -187,6 +187,26 @@ All fourteen conditions and paired source-bootstrap intervals are in
 [the partial summary](results/robustness-partial-445/audit.json).
 <!-- ROBUSTNESS_RESULTS_END -->
 
+## PSD normalization-order control
+
+After inspecting the first model pair's outcomes, we checked whether the PSD
+reference's pre-transformation RMS normalization explained its different
+failures. This is an explicitly post-hoc diagnostic with the same frozen PSD
+weights, not another fitted model or a change to the primary CNN evaluation.
+We repeated RMS normalization after transforming the audio on four conditions:
+
+| Condition | Original PSD pipeline BA | Post-transform RMS BA |
+| --- | ---: | ---: |
+| Clean | 97.99% | 97.99% |
+| White noise, 20 dB SNR | 82.31% | 82.34% |
+| Pitch −2 semitones | 53.55% | 53.55% |
+| MP3, 64 kbps | 58.49% | 58.49% |
+
+The large differences between CNN and PSD behavior in these conditions are not
+explained by this normalization-order change. This does not identify which
+features either classifier uses. Predictions and the executed source are in
+[results/psd-normalization-control](results/psd-normalization-control).
+
 ## Reserved next-stage evaluation
 
 Suno is deliberately deferred at the user's request. Its prepared benchmark has

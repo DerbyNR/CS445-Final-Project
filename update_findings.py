@@ -19,14 +19,17 @@ def main():
     with (root/"summary.csv").open(encoding="utf-8", newline="") as source:
         rows = list(csv.DictReader(source))
     lookup = {(r["model"],r["condition"]): r for r in rows}
+    has_psd = ("psd","clean") in lookup
     def score(model, condition):
+        if (model,condition) not in lookup:
+            return "not evaluated"
         row = lookup[(model,condition)]
         mean = 100*float(row["mean_balanced_accuracy"])
         sd = 100*float(row["sd_balanced_accuracy"])
         return f"{mean:.2f}%" if model == "psd" else f"{mean:.2f} ± {sd:.2f}%"
     lines = ["Completed on the fixed development corpus: **338 source groups / 2,028 recordings**.",
              "CNN entries are mean ± sample SD across training seeds 445/446/447.",
-             "The frozen PSD reference is one fitted classifier, not three replications.",
+             ("The frozen PSD reference is one fitted classifier, not three replications." if has_psd else "The PSD reference was not included in this evaluation."),
              "All conditions and severities were fixed before viewing these outcomes.", "",
              "| Condition | Baseline BA | Mixed-augmented BA | PSD reference BA |",
              "| --- | ---: | ---: | ---: |"]
@@ -50,7 +53,7 @@ def main():
               "must not be collapsed into a single universal-robustness claim.", ""]
     clean = audit["comparisons"]["clean"]
     lines.append(f"Clean mean BA difference: **{100*clean['mean_augmented_minus_baseline']:+.2f} percentage points**.")
-    for model in ["baseline","augmented","psd"]:
+    for model in (["baseline","augmented","psd"] if has_psd else ["baseline","augmented"]):
         row = lookup[(model,"mp3_64")]
         lines.append(f"At MP3 64 kbps, {model} mean real/fake recalls were **{100*float(row['mean_real_recall']):.2f}% / {100*float(row['mean_fake_recall']):.2f}%**.")
     positive = [c for c in NOVEL if audit["comparisons"][c]["paired_source_bootstrap_95_ci"][0]>0]
@@ -60,6 +63,7 @@ def main():
               "These are descriptive multiple-condition comparisons without a multiplicity correction.", "",
               f"![All fixed conditions]({root.as_posix()}/robustness_by_condition.png)", "",
               f"![Paired model differences]({root.as_posix()}/paired_differences.png)", "",
+              f"![Per-class recalls on selected fixed conditions]({root.as_posix()}/class_recalls.png)", "",
               "Full per-seed metrics, per-generator recalls, probabilities, checkpoint hashes,",
               "frozen transformation provenance and audit records are saved with the runs.",
               "**Suno and the reserved final test were not evaluated.**"]

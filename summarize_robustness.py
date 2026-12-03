@@ -77,6 +77,7 @@ def summarize(paths, output, partial=False):
                 cm = np.array(measured["confusion_matrix"])
                 per_seed.append({"model": model, "seed": seed, "condition": condition,
                                  **{k: measured[k] for k in ["balanced_accuracy", "precision", "recall", "f1"]},
+                                 "accuracy": cm.trace()/cm.sum(),
                                  "real_recall": cm[0,0]/cm[0].sum(), "fake_recall": cm[1,1]/cm[1].sum()})
                 by_group = {g: [0, 0, 0, 0] for g in groups}
                 for p in subset:
@@ -97,6 +98,9 @@ def summarize(paths, output, partial=False):
                             "mean_balanced_accuracy": np.mean(points), "sd_balanced_accuracy": np.std(points, ddof=1) if len(points)>1 else 0,
                             "mean_real_recall": np.mean([r["real_recall"] for r in selected]),
                             "mean_fake_recall": np.mean([r["fake_recall"] for r in selected]),
+                            "mean_accuracy": np.mean([r["accuracy"] for r in selected]),
+                            "mean_precision": np.mean([r["precision"] for r in selected]),
+                            "mean_f1": np.mean([r["f1"] for r in selected]),
                             "source_bootstrap_95_low": np.quantile(bootstrap_scores[model], .025),
                             "source_bootstrap_95_high": np.quantile(bootstrap_scores[model], .975)})
         delta = np.array(point_scores["augmented"])-point_scores["baseline"]
@@ -112,7 +116,6 @@ def summarize(paths, output, partial=False):
              "source_groups": len(groups), "suno_and_final_test": "Not evaluated", "comparisons": comparisons,
              "uncertainty": "SD is variability across training seeds. Pointwise source-bootstrap intervals are conditional on these fitted models and preserve source/model pairing, averaged across seeds; not combined seed/source uncertainty or multiplicity corrected.",
              "evaluations": list(map(str,paths)), "source_sha256": digest(__file__)}
-    (output / "audit.json").write_text(json.dumps(audit, indent=2), encoding="utf-8")
     names = {"clean":"Original audio", "lowpass_4000":"Low-pass, 4 kHz", "highpass_300":"High-pass, 300 Hz",
              "train_selected_notch":"Suppress 500–1,000 Hz (familiar)", "lowpass_2000":"Low-pass, 2 kHz",
              "highpass_800":"High-pass, 800 Hz", "notch_2000_2500":"Suppress 2,000–2,500 Hz",
@@ -145,6 +148,25 @@ def summarize(paths, output, partial=False):
     ax.invert_yaxis()
     fig.savefig(output / "paired_differences.png", dpi=200)
     plt.close(fig)
+    fig, axes = plt.subplots(2, 2, figsize=(11, 7), layout="constrained")
+    model_names = [m for m in ["baseline","augmented","psd"] if any(r["model"]==m for r in per_seed)]
+    for ax, condition in zip(axes.flat, ["clean","noise_snr20","pitch_minus2","mp3_64"]):
+        for offset, (metric, label, color) in enumerate([("real_recall","Real correctly detected","#245c86"),
+                                                        ("fake_recall","Fake correctly detected","#d28135")]):
+            values = [[100*r[metric] for r in per_seed if r["model"]==model and r["condition"]==condition] for model in model_names]
+            ax.bar(np.arange(len(model_names))+(offset-.5)*.35, [np.mean(v) for v in values], .35,
+                   yerr=[np.std(v,ddof=1) if len(v)>1 else 0 for v in values], capsize=3, color=color, label=label)
+        ax.set(xticks=range(len(model_names)), xticklabels=["PSD\n(one reference)" if m=="psd" else m for m in model_names],
+               ylim=(0,105), ylabel="Class recall (%)", title=names[condition])
+        ax.spines[["top","right"]].set_visible(False)
+    handles, legend_labels = axes.flat[0].get_legend_handles_labels()
+    fig.legend(handles, legend_labels, loc="outside lower center", ncol=2)
+    fig.suptitle("Per-class failures on selected fixed conditions; CNN error bars = training-seed SD", fontsize=12)
+    fig.savefig(output / "class_recalls.png", dpi=200)
+    plt.close(fig)
+    temporary = output / "audit.pending.json"
+    temporary.write_text(json.dumps(audit, indent=2), encoding="utf-8")
+    temporary.replace(output / "audit.json")
     print(json.dumps({"status": audit["status"], "seeds": seeds, "comparisons": comparisons}, indent=2), flush=True)
 
 
