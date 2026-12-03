@@ -43,7 +43,10 @@ On macOS/Linux use `export CUBLAS_WORKSPACE_CONFIG=:4096:8`.
 
 ## Inspect dataset metadata only
 
+For this command alone, only the `datasets` dependency is needed:
+
 ```sh
+python -m pip install datasets
 python model.py
 ```
 

@@ -1,0 +1,203 @@
+{
+  "status": "Complete three-seed development summary",
+  "seeds": [
+    445,
+    446,
+    447
+  ],
+  "audit": "All metrics, probability thresholds, source/version coverage, plan and manifest hashes passed",
+  "source_groups": 338,
+  "suno_and_final_test": "Not evaluated",
+  "comparisons": {
+    "clean": {
+      "mean_augmented_minus_baseline": 0.004536489151873768,
+      "per_seed_difference": {
+        "445": 0.0017751479289942473,
+        "446": 0.0014792899408282434,
+        "447": 0.010355029585798814
+      },
+      "sd_difference_across_seeds": 0.0050411747215511095,
+      "paired_source_bootstrap_95_ci": [
+        -0.0004930966469428588,
+        0.010059171597633032
+      ]
+    },
+    "lowpass_4000": {
+      "mean_augmented_minus_baseline": 0.0038461538461538694,
+      "per_seed_difference": {
+        "445": 1.1102230246251565e-16,
+        "446": -0.00591715976331364,
+        "447": 0.017455621301775137
+      },
+      "sd_difference_across_seeds": 0.012151806377463213,
+      "paired_source_bootstrap_95_ci": [
+        -0.0012820512820512775,
+        0.009270216962524724
+      ]
+    },
+    "highpass_300": {
+      "mean_augmented_minus_baseline": 0.0034516765285996045,
+      "per_seed_difference": {
+        "445": 0.0008875739644970126,
+        "446": 0.0014792899408284654,
+        "447": 0.007988165680473336
+      },
+      "sd_difference_across_seeds": 0.00393983912336056,
+      "paired_source_bootstrap_95_ci": [
+        -0.0006903353057197165,
+        0.007793392504930954
+      ]
+    },
+    "train_selected_notch": {
+      "mean_augmented_minus_baseline": 0.008382642998027675,
+      "per_seed_difference": {
+        "445": 0.007988165680473447,
+        "446": 0.005325443786982409,
+        "447": 0.011834319526627168
+      },
+      "sd_difference_across_seeds": 0.0032723195311709116,
+      "paired_source_bootstrap_95_ci": [
+        0.003057199211045414,
+        0.014006410256410268
+      ]
+    },
+    "lowpass_2000": {
+      "mean_augmented_minus_baseline": 0.021893491124260384,
+      "per_seed_difference": {
+        "445": 0.01213017751479295,
+        "446": -0.028698224852070964,
+        "447": 0.08224852071005917
+      },
+      "sd_difference_across_seeds": 0.05611405178014345,
+      "paired_source_bootstrap_95_ci": [
+        0.01350838264299789,
+        0.030571992110453583
+      ]
+    },
+    "highpass_800": {
+      "mean_augmented_minus_baseline": 0.006410256410256425,
+      "per_seed_difference": {
+        "445": 0.004142011834319614,
+        "446": 0.0002958579881656709,
+        "447": 0.014792899408283988
+      },
+      "sd_difference_across_seeds": 0.007509976869229132,
+      "paired_source_bootstrap_95_ci": [
+        0.0016765285996056506,
+        0.01134122287968431
+      ]
+    },
+    "notch_2000_2500": {
+      "mean_augmented_minus_baseline": 0.009072978303747536,
+      "per_seed_difference": {
+        "445": 0.009763313609467472,
+        "446": 0.008875739644970349,
+        "447": 0.008579881656804789
+      },
+      "sd_difference_across_seeds": 0.0006158775146349484,
+      "paired_source_bootstrap_95_ci": [
+        0.004536489151873768,
+        0.013513313609467411
+      ]
+    },
+    "notch_4500_5000": {
+      "mean_augmented_minus_baseline": 0.014299802761341166,
+      "per_seed_difference": {
+        "445": -0.002366863905325478,
+        "446": -0.002958579881656931,
+        "447": 0.04822485207100591
+      },
+      "sd_difference_across_seeds": 0.029381444143311772,
+      "paired_source_bootstrap_95_ci": [
+        0.00917159763313613,
+        0.019526627218934833
+      ]
+    },
+    "noise_snr30": {
+      "mean_augmented_minus_baseline": 0.0070019723865877665,
+      "per_seed_difference": {
+        "445": -0.012721893491124181,
+        "446": 0.0017751479289941363,
+        "447": 0.03195266272189334
+      },
+      "sd_difference_across_seeds": 0.022791308949693737,
+      "paired_source_bootstrap_95_ci": [
+        0.0015779092702169484,
+        0.012228796844181322
+      ]
+    },
+    "noise_snr20": {
+      "mean_augmented_minus_baseline": -0.006410256410256425,
+      "per_seed_difference": {
+        "445": -0.028698224852071075,
+        "446": -0.002071005917159696,
+        "447": 0.011538461538461497
+      },
+      "sd_difference_across_seeds": 0.020466302891677758,
+      "paired_source_bootstrap_95_ci": [
+        -0.010751972386587899,
+        -0.002071005917159807
+      ]
+    },
+    "pitch_minus2": {
+      "mean_augmented_minus_baseline": -0.021203155818540376,
+      "per_seed_difference": {
+        "445": 0.029289940828402417,
+        "446": -0.0011834319526626835,
+        "447": -0.09171597633136086
+      },
+      "sd_difference_across_seeds": 0.06293806483097783,
+      "paired_source_bootstrap_95_ci": [
+        -0.030377218934911326,
+        -0.012228796844181433
+      ]
+    },
+    "pitch_plus2": {
+      "mean_augmented_minus_baseline": -0.02238658777120317,
+      "per_seed_difference": {
+        "445": 0.00591715976331364,
+        "446": -0.015976331360946783,
+        "447": -0.05710059171597637
+      },
+      "sd_difference_across_seeds": 0.031994183702828145,
+      "paired_source_bootstrap_95_ci": [
+        -0.028402366863905296,
+        -0.015581854043392518
+      ]
+    },
+    "mp3_128": {
+      "mean_augmented_minus_baseline": 0.012623274161735734,
+      "per_seed_difference": {
+        "445": 0.015384615384615441,
+        "446": 0.002662721893491149,
+        "447": 0.019822485207100615
+      },
+      "sd_difference_across_seeds": 0.008906914351034,
+      "paired_source_bootstrap_95_ci": [
+        0.007988165680473443,
+        0.018145956607495073
+      ]
+    },
+    "mp3_64": {
+      "mean_augmented_minus_baseline": 0.015384615384615366,
+      "per_seed_difference": {
+        "445": 0.020710059171597628,
+        "446": 0.002071005917159696,
+        "447": 0.023372781065088777
+      },
+      "sd_difference_across_seeds": 0.011606535648481128,
+      "paired_source_bootstrap_95_ci": [
+        0.009467455621301909,
+        0.021600098619329447
+      ]
+    }
+  },
+  "uncertainty": "SD is variability across training seeds. Pointwise source-bootstrap intervals are conditional on these fitted models and preserve source/model pairing, averaged across seeds; not combined seed/source uncertainty or multiplicity corrected.",
+  "evaluations": [
+    "results/robustness-evaluation/seed-445-baseline",
+    "results/robustness-evaluation/seed-445-augmented",
+    "results/robustness-evaluation/seed-446",
+    "results/robustness-evaluation/seed-447"
+  ],
+  "source_sha256": "ce795d9af576ef8273ab1fe3eef88b782199a6e16bfa972850c146d486518cd3"
+}

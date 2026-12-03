@@ -1,0 +1,46 @@
+"""Verify frozen checkpoint routing against the completed evaluation records."""
+import hashlib
+import json
+from pathlib import Path
+import shutil
+
+import torch
+
+
+def sha(path):
+    with Path(path).open("rb") as source:
+        return hashlib.file_digest(source,"sha256").hexdigest()
+
+
+torch.set_num_threads(2)
+paths = ["seed-445-baseline","seed-445-augmented","seed-446","seed-447"]
+checks = []
+for name in paths:
+    directory = Path("results/robustness-evaluation")/name
+    evaluation = json.loads((directory/"metrics.json").read_text())
+    metadata = evaluation["metadata"]
+    run = Path(metadata["run"])
+    original = json.loads((run/"metrics.json").read_text())
+    assert metadata["manifest_sha256"] == original["metadata"]["manifest_sha256"]
+    assert sha(directory/"source_snapshot.txt") == metadata["source_sha256"]
+    for model, expected_hash in metadata["checkpoint_sha256"].items():
+        path = run/f"{model}.pt"
+        assert sha(path) == expected_hash
+        checkpoint = torch.load(path,map_location="cpu",weights_only=True)
+        assert checkpoint["config"] == original["metadata"]["config"]
+        assert checkpoint["config"]["seed"] == metadata["seed"]
+        assert list(checkpoint["notch_hz"]) == original["metadata"]["notch_hz"]
+        assert all(bool(torch.isfinite(tensor).all()) for tensor in checkpoint["state_dict"].values())
+        checks.append({"seed":metadata["seed"],"model":model,"sha256":expected_hash,
+                       "config_matches":True,"finite_weights":True})
+    if metadata["psd_sha256"]:
+        assert sha("data/psd_models/full-psd-diagnostic-cohort.joblib") == metadata["psd_sha256"]
+assert len(checks) == 6
+assert sorted((r["seed"],r["model"]) for r in checks) == sorted((seed,model) for seed in [445,446,447] for model in ["baseline","augmented"])
+output = Path("results/data-audit")
+shutil.copyfile(__file__,output/"checkpoint_routing_audit_source.txt")
+result = {"status":"passed","date":"2026-12-02","cnn_checkpoints":checks,
+          "psd_reference_unchanged":True,"summary_audit_sha256":sha("results/robustness-summary/audit.json"),
+          "audit_source_sha256":sha(__file__),"protected_audio_read":False}
+(output/"checkpoint-routing-audit.json").write_text(json.dumps(result,indent=2),encoding="utf-8")
+print("All six checkpoint hashes/configurations and evaluator snapshots match; all weights finite; PSD reference unchanged.")

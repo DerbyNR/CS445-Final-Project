@@ -45,7 +45,7 @@ class RunnerChecks(unittest.TestCase):
             output = Path("completed")
             (output/"metrics.json").write_text(json.dumps({"baseline":{"test":{"clean":{"balanced_accuracy":.9}}}}))
             (output/"environment.txt").write_text("original environment")
-            with patch("sys.argv",["run_full_baseline.py","--fake-zip","fake.zip","--output",str(output)]), patch.object(run_full_baseline,"run") as execute, patch.object(run_full_baseline.subprocess,"run") as command:
+            with patch("sys.argv",["run_full_baseline.py","--fake-zip","fake.zip","--output",str(output)]), patch.object(run_full_baseline,"run") as execute, patch.object(run_full_baseline.subprocess,"run") as command, patch("builtins.print"):
                 run_full_baseline.main()
                 execute.assert_not_called()
                 command.assert_not_called()

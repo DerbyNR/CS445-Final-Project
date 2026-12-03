@@ -17,6 +17,36 @@ performance is 50% under random guessing. Fake is the positive class; the
 decision threshold is 0.5. Ordinary accuracy, precision and F1 depend on the
 evaluation class proportions and are reported separately.
 
+## Main takeaways from the completed three-seed stage
+
+- Clean balanced accuracy stayed high: **98.55 ± 0.24% baseline versus
+  99.00 ± 0.32% augmented**. The mean difference is +0.45 percentage points,
+  but its conditional source-bootstrap interval includes zero. This is not a
+  demonstrated universal improvement in clean detection.
+- **MP3 benefits repeated in all three seeds**: mean improvements were +1.26
+  points at 128 kbps and +1.54 at 64 kbps. Suppressing the new 2,000–2,500 Hz
+  band also improved in every seed, by about 0.91 points on average. These are
+  limited transfer benefits under particular transformations.
+- **Noise and pitch shifts remain major failures.** At 20 dB noise, mean BA was
+  60.67% baseline / 60.03% augmented. Augmented models retained 100% real recall
+  but detected only 20.06% of fakes. Pitch-shifted performance was also weak and
+  lower on average with augmentation. The models often miss altered fakes;
+  strong clean performance does not establish broad robustness.
+- **Seed variability changes the interpretation.** For the unseen 2 kHz
+  low-pass setting, augmentation differences were +1.21, −2.87, and +8.22
+  points. Positive source-bootstrap intervals for these fitted-model means do
+  not establish a stable improvement across future training runs. Report
+  training-seed SD separately; do not select the winning seed.
+- The PSD reference performs well on clean audio but has different failure
+  modes: better noise performance, worse MP3 performance. The separate
+  normalization-order control barely changes its selected-condition results.
+  Neither similar clean scores nor these failures identify the CNN's precise
+  features or prove architectural artifacts. Source/codec confounds remain.
+
+These results concern **known generators under unfamiliar transformations**.
+They do not establish detection of a generator absent from training. Suno and
+the reserved final test remain for the next stage.
+
 ## Data, splits, and limitations
 
 - All 27,605 official FakeMusicCaps fake recordings were downloaded. The pinned
@@ -165,26 +195,82 @@ eliminate different prior compression histories. No new manipulation is added
 to training in this stage.
 
 <!-- ROBUSTNESS_RESULTS_START -->
-The seed-445 evaluation is complete and audited; the two additional training
-seed pairs are running. Preliminary single-pair balanced accuracy:
+Completed on the fixed development corpus: **338 source groups / 2,028 recordings**.
+CNN entries are mean ± sample SD across training seeds 445/446/447.
+The frozen PSD reference is one fitted classifier, not three replications.
+All conditions and severities were fixed before viewing these outcomes.
 
-| Unfamiliar condition | Baseline | Augmented |
+| Condition | Baseline BA | Mixed-augmented BA | PSD reference BA |
+| --- | ---: | ---: | ---: |
+| clean | 98.55 ± 0.24% | 99.00 ± 0.32% | 97.99% |
+| lowpass_4000 | 97.92 ± 0.59% | 98.30 ± 0.67% | 97.87% |
+| highpass_300 | 98.86 ± 0.24% | 99.20 ± 0.22% | 96.42% |
+| train_selected_notch | 98.11 ± 0.19% | 98.94 ± 0.33% | 50.74% |
+| lowpass_2000 | 90.79 ± 3.03% | 92.98 ± 2.85% | 95.77% |
+| highpass_800 | 98.52 ± 0.57% | 99.16 ± 0.19% | 80.62% |
+| notch_2000_2500 | 97.72 ± 0.16% | 98.63 ± 0.17% | 59.91% |
+| notch_4500_5000 | 96.03 ± 2.31% | 97.46 ± 0.99% | 57.72% |
+| noise_snr30 | 75.02 ± 2.33% | 75.72 ± 4.25% | 92.75% |
+| noise_snr20 | 60.67 ± 0.85% | 60.03 ± 2.89% | 82.31% |
+| pitch_minus2 | 61.84 ± 5.61% | 59.72 ± 1.30% | 53.55% |
+| pitch_plus2 | 60.70 ± 3.04% | 58.46 ± 0.90% | 50.38% |
+| mp3_128 | 97.38 ± 1.08% | 98.64 ± 0.44% | 58.34% |
+| mp3_64 | 96.62 ± 1.42% | 98.16 ± 0.62% | 58.49% |
+
+Clean-audio secondary metrics (means across CNN seeds; PSD is one fit):
+
+| Model | Ordinary accuracy | Real recall | Fake recall | Fake precision | Fake F1 |
+| --- | ---: | ---: | ---: | ---: | ---: |
+| baseline | 99.10% | 97.73% | 99.37% | 99.55% | 99.46% |
+| augmented | 99.19% | 98.72% | 99.29% | 99.74% | 99.52% |
+| psd | 98.42% | 97.34% | 98.64% | 99.46% | 99.05% |
+
+Paired differences, augmented minus baseline, in **percentage points**.
+The intervals resample source groups while keeping models, seeds and all
+versions paired; the mean is taken across the three fitted model pairs.
+They condition on these models and do not combine source and seed uncertainty.
+
+| Condition | Mean difference | Pointwise source-bootstrap 95% interval |
 | --- | ---: | ---: |
-| White noise, 30 dB SNR | 72.34% | 71.07% |
-| White noise, 20 dB SNR | 59.79% | 56.92% |
-| Pitch −2 semitones | 58.28% | 61.21% |
-| Pitch +2 semitones | 58.76% | 59.35% |
-| MP3, 128 kbps | 96.60% | 98.14% |
-| MP3, 64 kbps | 95.38% | 97.46% |
+| clean | +0.45 | [-0.05, +1.01] |
+| lowpass_4000 | +0.38 | [-0.13, +0.93] |
+| highpass_300 | +0.35 | [-0.07, +0.78] |
+| train_selected_notch | +0.84 | [+0.31, +1.40] |
+| lowpass_2000 | +2.19 | [+1.35, +3.06] |
+| highpass_800 | +0.64 | [+0.17, +1.13] |
+| notch_2000_2500 | +0.91 | [+0.45, +1.35] |
+| notch_4500_5000 | +1.43 | [+0.92, +1.95] |
+| noise_snr30 | +0.70 | [+0.16, +1.22] |
+| noise_snr20 | -0.64 | [-1.08, -0.21] |
+| pitch_minus2 | -2.12 | [-3.04, -1.22] |
+| pitch_plus2 | -2.24 | [-2.84, -1.56] |
+| mp3_128 | +1.26 | [+0.80, +1.81] |
+| mp3_64 | +1.54 | [+0.95, +2.16] |
 
-This first pair shows condition-dependent transfer: better MP3 results but worse
-noise results, with both models weak on pitch shifts. At 20 dB noise, baseline
-real recall is 100% but fake recall only 19.59%: missed fakes drive the failure.
-The PSD reference gets 82.31% BA on this noise condition but 58.49% on MP3
-64 kbps, so similar clean performance does not imply identical failure modes.
-These preliminary findings must not be presented as three-seed results.
-All fourteen conditions and paired source-bootstrap intervals are in
-[the partial summary](results/robustness-partial-445/audit.json).
+`lowpass_4000`, `highpass_300`, and `train_selected_notch` are familiar augmentation conditions.
+`lowpass_2000`, `highpass_800`, and the two new notch bands test new
+settings within familiar filter families. Noise, pitch shifting and MP3
+test transformation families absent from training. These distinctions
+must not be collapsed into a single universal-robustness claim.
+
+Clean mean BA difference: **+0.45 percentage points**.
+At MP3 64 kbps, baseline mean real/fake recalls were **97.73% / 95.50%**.
+At MP3 64 kbps, augmented mean real/fake recalls were **98.13% / 98.19%**.
+At MP3 64 kbps, psd mean real/fake recalls were **17.16% / 99.82%**.
+
+Novel conditions with positive pointwise difference intervals: `lowpass_2000`, `highpass_800`, `notch_2000_2500`, `notch_4500_5000`, `noise_snr30`, `mp3_128`, `mp3_64`.
+Novel conditions with negative pointwise difference intervals: `noise_snr20`, `pitch_minus2`, `pitch_plus2`.
+These are descriptive multiple-condition comparisons without a multiplicity correction.
+
+![All fixed conditions](results/robustness-summary/robustness_by_condition.png)
+
+![Paired model differences](results/robustness-summary/paired_differences.png)
+
+![Per-class recalls on selected fixed conditions](results/robustness-summary/class_recalls.png)
+
+Full per-seed metrics, per-generator recalls, probabilities, checkpoint hashes,
+frozen transformation provenance and audit records are saved with the runs.
+**Suno and the reserved final test were not evaluated.**
 <!-- ROBUSTNESS_RESULTS_END -->
 
 ## PSD normalization-order control
