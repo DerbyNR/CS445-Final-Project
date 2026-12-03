@@ -4,6 +4,7 @@ from collections import Counter
 import csv
 import json
 from pathlib import Path
+import shutil
 
 import matplotlib
 matplotlib.use("Agg")
@@ -109,6 +110,7 @@ def summarize(paths, output, partial=False):
                                   "paired_source_bootstrap_95_ci": np.quantile(bootstrap_scores["augmented"]-bootstrap_scores["baseline"], [.025,.975]).tolist()}
     output = Path(output)
     output.mkdir(parents=True, exist_ok=True)
+    shutil.copyfile(__file__, output / "source_snapshot.txt")
     for name, rows in [("per_seed.csv", per_seed), ("summary.csv", summary), ("per_generator.csv", per_generator)]:
         write_csv(output / name, rows)
     audit = {"status": "Preliminary partial summary" if partial else "Complete three-seed development summary", "seeds": seeds,
