@@ -19,6 +19,8 @@ def summarize(paths, output, partial=False):
     reports, predictions = [], []
     for path in map(Path, paths):
         report = json.loads((path / "metrics.json").read_text())
+        if digest(path / "source_snapshot.txt") != report["metadata"]["source_sha256"]:
+            raise ValueError("Executed evaluator snapshot changed")
         if digest(path / "predictions.csv") != report["metadata"]["predictions_sha256"]:
             raise ValueError("Saved predictions changed")
         with (path / "predictions.csv").open(encoding="utf-8", newline="") as source:
@@ -31,7 +33,7 @@ def summarize(paths, output, partial=False):
                 raise ValueError("Probability/threshold mismatch")
         reports.append(report)
         predictions.extend(values)
-    for field in ["manifest_sha256", "plan_sha256"]:
+    for field in ["manifest_sha256", "plan_sha256", "source_sha256"]:
         if len({r["metadata"][field] for r in reports}) != 1:
             raise ValueError(f"Runs disagree on {field}")
     configurations = []
