@@ -35,6 +35,13 @@ def main():
              "| --- | ---: | ---: | ---: |"]
     for condition in ALL:
         lines.append(f"| {condition} | {score('baseline',condition)} | {score('augmented',condition)} | {score('psd',condition)} |")
+    lines += ["", "Clean-audio secondary metrics (means across CNN seeds; PSD is one fit):", "",
+              "| Model | Ordinary accuracy | Real recall | Fake recall | Fake precision | Fake F1 |",
+              "| --- | ---: | ---: | ---: | ---: | ---: |"]
+    for model in (["baseline","augmented","psd"] if has_psd else ["baseline","augmented"]):
+        row = lookup[(model,"clean")]
+        values = [float(row[key])*100 for key in ["mean_accuracy","mean_real_recall","mean_fake_recall","mean_precision","mean_f1"]]
+        lines.append("| " + model + " | " + " | ".join(f"{value:.2f}%" for value in values) + " |")
     lines += ["", "Paired differences, augmented minus baseline, in **percentage points**.",
               "The intervals resample source groups while keeping models, seeds and all",
               "versions paired; the mean is taken across the three fitted model pairs.",
